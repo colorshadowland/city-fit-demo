@@ -12,15 +12,15 @@ export function PageHero({
   titleId = 'page-title',
 }: PageHeroProps) {
   return (
-    <header>
-      <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p>
+    <header className="max-w-4xl">
+      <p className="cf-eyebrow">{eyebrow}</p>
       <h1
-        className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl"
+        className="cf-page-title"
         id={titleId}
       >
         {title}
       </h1>
-      <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+      <p className="cf-lead">
         {description}
       </p>
     </header>

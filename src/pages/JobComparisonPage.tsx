@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { JobCard } from '@/components/JobCard'
+import { PageHero } from '@/components/PageHero'
 import { jobs } from '@/data/jobs'
 import { useJobSelectionStore } from '@/hooks/useJobSelectionStore'
 import { cn } from '@/lib/utils'
@@ -15,30 +16,29 @@ export function JobComparisonPage() {
 
   return (
     <section aria-labelledby="job-comparison-title">
-      <p className="text-sm font-medium text-muted-foreground">Job Comparison</p>
-      <h1
-        className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl"
-        id="job-comparison-title"
-      >
-        Choose job opportunities to compare
-      </h1>
+      <PageHero
+        description="Choose the opportunities you want City Fit to model. You can compare how each salary and work context could support a different kind of everyday life."
+        eyebrow="Job Comparison"
+        title="Choose job opportunities to compare"
+        titleId="job-comparison-title"
+      />
 
-      <div className="mt-8 flex items-end justify-between gap-4">
+      <div className="mt-12 flex items-end justify-between gap-4">
         <div>
-          <h2 className="font-semibold">Available opportunities</h2>
+          <h2 className="cf-section-title">Available opportunities</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Select at least {minimumSelection} jobs to continue.
           </p>
         </div>
         <p
           aria-live="polite"
-          className="shrink-0 text-sm font-medium text-muted-foreground"
+          className="cf-meta-badge shrink-0"
         >
           {selectedJobIds.length} of {jobs.length} selected
         </p>
       </div>
 
-      <div className="mt-5 grid gap-4 md:grid-cols-3">
+      <div className="mt-6 grid gap-5 lg:grid-cols-3">
         {jobs.map((job) => (
           <JobCard
             isSelected={selectedJobIds.includes(job.id)}
@@ -49,7 +49,7 @@ export function JobComparisonPage() {
         ))}
       </div>
 
-      <div className="mt-10 flex items-center justify-between gap-4 border-t pt-6">
+      <div className="cf-surface mt-10 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <p className="text-sm text-muted-foreground">
           {canContinue
             ? 'Your comparison is ready.'
@@ -59,10 +59,8 @@ export function JobComparisonPage() {
         </p>
         <button
           className={cn(
-            'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            canContinue
-              ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-              : 'cursor-not-allowed bg-muted text-muted-foreground',
+            'cf-primary-action shrink-0',
+            !canContinue && 'cursor-not-allowed',
           )}
           disabled={!canContinue}
           onClick={() => navigate('/city-fit')}

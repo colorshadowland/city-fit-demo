@@ -4,53 +4,54 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-}
+  --radius: 1rem;
+  --background: oklch(0.975 0.004 255);
+  --foreground: oklch(0.18 0.012 255);
+  --card: oklch(1 0 0 / 92%);
+  --card-foreground: oklch(0.18 0.012 255);
+  --popover: oklch(1 0 0 / 98%);
+  --popover-foreground: oklch(0.18 0.012 255);
+  --primary: oklch(0.57 0.205 255);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.945 0.008 255);
+  --secondary-foreground: oklch(0.22 0.014 255);
+  --muted: oklch(0.95 0.006 255);
+  --muted-foreground: oklch(0.5 0.018 255);
+  --accent: oklch(0.935 0.024 252);
+  --accent-foreground: oklch(0.32 0.09 255);
+  --destructive: oklch(0.58 0.21 27);
+  --border: oklch(0.89 0.011 255 / 82%);
+  --input: oklch(0.88 0.012 255);
+  --ring: oklch(0.57 0.205 255);
+  --success: oklch(0.56 0.15 154);
+  --warning: oklch(0.7 0.15 72);
+  --danger: oklch(0.58 0.21 27);
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --shadow-1: 0 1px 2px rgb(28 39 61 / 4%), 0 4px 14px rgb(28 39 61 / 5%);
+  --shadow-2: 0 2px 5px rgb(28 39 61 / 5%), 0 12px 32px rgb(28 39 61 / 8%);
+  --shadow-3: 0 8px 24px rgb(28 39 61 / 8%), 0 24px 70px rgb(28 39 61 / 12%);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --motion-fast: 160ms;
+  --motion-base: 260ms;
+  --motion-slow: 480ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-2xl: calc(var(--radius) + 0.5rem);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -69,6 +70,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
 }
 
 @layer base {
@@ -76,8 +80,192 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    color-scheme: light;
+    background: var(--background);
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    min-width: 320px;
+    min-height: 100svh;
     margin: 0;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  ::selection {
+    color: var(--foreground);
+    background: oklch(0.84 0.08 253 / 65%);
+  }
+}
+
+@layer components {
+  .cf-eyebrow {
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    line-height: 1rem;
+    text-transform: uppercase;
+  }
+
+  .cf-page-title {
+    max-width: 48rem;
+    margin-top: 0.75rem;
+    font-size: clamp(2.35rem, 4.5vw, 4.5rem);
+    font-weight: 620;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+  }
+
+  .cf-section-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-weight: 620;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .cf-lead {
+    max-width: 43rem;
+    margin-top: 1.25rem;
+    color: var(--muted-foreground);
+    font-size: clamp(1rem, 1.7vw, 1.2rem);
+    line-height: 1.7;
+  }
+
+  .cf-surface {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 0.5rem);
+    background: var(--card);
+    box-shadow: var(--shadow-1);
+  }
+
+  .cf-surface-subtle {
+    border: 1px solid color-mix(in oklab, var(--border), transparent 20%);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--card), var(--muted) 36%);
+  }
+
+  .cf-meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: fit-content;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    color: var(--muted-foreground);
+    background: color-mix(in oklab, var(--card), transparent 10%);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .cf-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .cf-primary-action,
+  .cf-secondary-action {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.65rem 1.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-ease);
+  }
+
+  .cf-primary-action {
+    border: 1px solid color-mix(in oklab, var(--primary), black 6%);
+    color: var(--primary-foreground);
+    background: var(--primary);
+    box-shadow: 0 5px 16px color-mix(in oklab, var(--primary), transparent 76%);
+  }
+
+  .cf-primary-action:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: color-mix(in oklab, var(--primary), black 8%);
+    box-shadow: 0 8px 20px color-mix(in oklab, var(--primary), transparent 72%);
+  }
+
+  .cf-primary-action:active:not(:disabled) {
+    transform: translateY(0) scale(0.985);
+    box-shadow: 0 2px 8px color-mix(in oklab, var(--primary), transparent 78%);
+  }
+
+  .cf-secondary-action {
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--card), var(--background) 18%);
+    box-shadow: var(--shadow-1);
+  }
+
+  .cf-secondary-action:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--border), var(--foreground) 12%);
+    background: var(--card);
+    box-shadow: var(--shadow-2);
+  }
+
+  .cf-primary-action:focus-visible,
+  .cf-secondary-action:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--ring), transparent 56%);
+    outline-offset: 3px;
+  }
+
+  .cf-primary-action:disabled,
+  .cf-secondary-action:disabled {
+    cursor: not-allowed;
+    color: color-mix(in oklab, var(--muted-foreground), transparent 20%);
+    border-color: var(--border);
+    background: var(--muted);
+    box-shadow: none;
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 639px) {
+  .cf-navigation {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

@@ -17,14 +17,14 @@ import {
 function ConfirmationAccessFallback({ onBack }: { onBack: () => void }) {
   return (
     <section aria-labelledby="confirmation-access-title">
-      <p className="text-sm font-medium text-muted-foreground">Confirmation</p>
+      <p className="cf-eyebrow">Confirmation</p>
       <h1
-        className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+        className="cf-page-title"
         id="confirmation-access-title"
       >
         No demo interest has been confirmed
       </h1>
-      <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+      <p className="cf-lead">
         Choose a valid City Fit Trial and complete its mock registration before
         viewing a confirmation.
       </p>
@@ -107,18 +107,21 @@ export function ConfirmationPage() {
   return (
     <section aria-labelledby="confirmation-title">
       <div aria-live="polite" role="status">
-        <p className="text-sm font-medium text-muted-foreground">
+        <div className="mb-7 grid size-16 place-items-center rounded-full bg-success/10 text-success shadow-[var(--shadow-1)]" aria-hidden="true">
+          <span className="size-3 rounded-full bg-success" />
+        </div>
+        <p className="cf-eyebrow">
           Demo confirmation
         </p>
         <h1
-          className="mt-3 text-3xl font-semibold tracking-tight outline-none sm:text-4xl"
+          className="mt-4 text-4xl font-semibold leading-[1.02] tracking-[-0.05em] outline-none sm:text-6xl"
           id="confirmation-title"
           ref={headingRef}
           tabIndex={-1}
         >
           Interest Recorded
         </h1>
-        <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
           This is a demo confirmation only. No booking was created and no
           personal data was sent.
         </p>
@@ -132,8 +135,8 @@ export function ConfirmationPage() {
         />
       </div>
 
-      <section className="mt-8 rounded-lg border bg-muted/30 p-5">
-        <h2 className="font-semibold">What would happen next</h2>
+      <section className="cf-surface-subtle mt-8 p-6">
+        <h2 className="text-lg font-semibold tracking-[-0.02em]">What would happen next</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
           In a production service, the user would receive verified availability
           and further instructions from the Trial Day organizer. Nothing has
@@ -143,7 +146,7 @@ export function ConfirmationPage() {
 
       <nav
         aria-label="Confirmation navigation"
-        className="mt-10 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+        className="cf-navigation"
       >
         <Button
           onClick={restartDemo}

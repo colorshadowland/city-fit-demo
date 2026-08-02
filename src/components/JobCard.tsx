@@ -14,22 +14,22 @@ export function JobCard({ job, isSelected, onToggle }: JobCardProps) {
     <button
       aria-pressed={isSelected}
       className={cn(
-        'flex h-full w-full flex-col rounded-lg border bg-card p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-        isSelected && 'border-primary ring-1 ring-primary',
+        'group flex h-full w-full flex-col rounded-2xl border border-border/80 bg-card p-6 text-left shadow-[var(--shadow-1)] transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-2)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/35 focus-visible:ring-offset-3 focus-visible:ring-offset-background',
+        isSelected && 'border-primary/70 bg-primary/[0.045] ring-2 ring-primary/25',
       )}
       onClick={() => onToggle(job.id)}
       type="button"
     >
       <div className="flex w-full items-start justify-between gap-3">
-        <p className="text-xs font-medium text-muted-foreground">
+        <p className="text-xs font-semibold tracking-wide text-muted-foreground">
           {job.companyName}
         </p>
         <span
           className={cn(
-            'inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-xs font-medium',
+            'inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[0.6875rem] font-semibold transition-colors',
             isSelected
               ? 'border-primary bg-primary text-primary-foreground'
-              : 'text-muted-foreground',
+              : 'bg-background/70 text-muted-foreground',
           )}
         >
           {isSelected && <Check aria-hidden="true" className="size-3" />}
@@ -37,7 +37,7 @@ export function JobCard({ job, isSelected, onToggle }: JobCardProps) {
         </span>
       </div>
 
-      <h2 className="mt-4 text-lg font-semibold leading-snug">
+      <h2 className="mt-7 text-xl font-semibold leading-snug tracking-[-0.025em]">
         {job.roleTitle}
       </h2>
 
@@ -56,14 +56,14 @@ export function JobCard({ job, isSelected, onToggle }: JobCardProps) {
           <dd>{job.employmentType}</dd>
         </div>
         <div>
-          <dt className="text-xs text-muted-foreground">Annual salary</dt>
-          <dd className="mt-1 font-semibold">
+          <dt className="text-xs font-medium text-muted-foreground">Annual salary</dt>
+          <dd className="mt-1 text-lg font-semibold tracking-[-0.02em]">
             {formatAnnualSalary(job.annualSalary)}
           </dd>
         </div>
       </dl>
 
-      <p className="mt-5 text-sm leading-6 text-muted-foreground">
+      <p className="mt-auto border-t border-border/70 pt-5 text-sm leading-6 text-muted-foreground">
         {job.workStyleDescription}
       </p>
     </button>

@@ -13,11 +13,11 @@ export function QuestionCard({
   onSelect,
 }: QuestionCardProps) {
   return (
-    <fieldset>
-      <legend className="max-w-2xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+    <fieldset className="rounded-2xl border border-border/75 bg-card p-6 shadow-[var(--shadow-1)] sm:p-9">
+      <legend className="max-w-3xl px-1 text-2xl font-semibold leading-[1.18] tracking-[-0.035em] sm:text-4xl">
         {question.prompt}
       </legend>
-      <div className="mt-7 space-y-3">
+      <div className="mt-8 space-y-3.5">
         {question.options.map((option) => (
           <AnswerOption
             isSelected={selectedOptionId === option.id}

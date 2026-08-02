@@ -29,11 +29,11 @@ export function ParticipantSelector({
           return (
             <label
               className={cn(
-                'flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium transition-colors',
-                'focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2',
+                'flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-semibold shadow-[var(--shadow-1)] transition-[transform,box-shadow,border-color,background-color]',
+                'focus-within:ring-3 focus-within:ring-ring/35 focus-within:ring-offset-2',
                 selected
-                  ? 'border-primary bg-primary/5'
-                  : 'bg-card hover:bg-muted/50',
+                  ? 'border-primary/70 bg-primary/[0.055] text-primary ring-2 ring-primary/20'
+                  : 'border-border/80 bg-card hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]',
               )}
               key={count}
             >

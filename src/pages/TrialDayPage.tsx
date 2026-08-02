@@ -29,14 +29,14 @@ import type { HiddenRiskUserState } from '@/types/matching'
 function TrialAccessFallback({ onBack }: { onBack: () => void }) {
   return (
     <section aria-labelledby="trial-access-title">
-      <p className="text-sm font-medium text-muted-foreground">Trial Day</p>
+      <p className="cf-eyebrow">Trial Day</p>
       <h1
-        className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+        className="cf-page-title"
         id="trial-access-title"
       >
         Choose a City Fit scenario first
       </h1>
-      <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+      <p className="cf-lead">
         Open one of your result cards, review its trade-offs, and choose its
         City Fit Trial before continuing.
       </p>
@@ -156,22 +156,22 @@ export function TrialDayPage() {
 
   return (
     <section aria-labelledby="trial-day-title">
-      <div className="border-b pb-8">
+      <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium text-muted-foreground">
+          <p className="cf-eyebrow">
             {selectedResult.destinationCityName} City Fit Trial
           </p>
-          <span className="rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+          <span className="cf-meta-badge">
             Fictional demo data
           </span>
         </div>
         <h1
-          className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+          className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-6xl"
           id="trial-day-title"
         >
           {trialDefinition.title}
         </h1>
-        <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
           Test whether this recommended living scenario feels realistic before
           you make a decision. This is decision support—not tourism, booking,
           ticketing, a job interview, or a real event listing.
@@ -181,15 +181,15 @@ export function TrialDayPage() {
         </p>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-10">
         <TrialSummary
           cityName={selectedResult.destinationCityName}
           trialDefinition={trialDefinition}
         />
       </div>
 
-      <section aria-labelledby="scenario-summary-title" className="mt-10">
-        <h2 className="text-xl font-semibold" id="scenario-summary-title">
+      <section aria-labelledby="scenario-summary-title" className="mt-12">
+        <h2 className="cf-section-title" id="scenario-summary-title">
           Scenario you are testing
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -197,12 +197,12 @@ export function TrialDayPage() {
           destination is {selectedResult.destinationCityName}.
         </p>
         <dl className="mt-5 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border bg-card p-4 sm:col-span-2">
+          <div className="cf-surface p-5 sm:col-span-2 sm:p-6">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <MapPin aria-hidden="true" className="size-4" />
               Modeled destination
             </dt>
-            <dd className="mt-2 text-lg font-semibold">
+            <dd className="mt-2 text-xl font-semibold tracking-[-0.025em]">
               {selectedResult.destinationCityName} ·{' '}
               {scenario.livingScenario.areaName}
             </dd>
@@ -210,7 +210,7 @@ export function TrialDayPage() {
               {scenario.livingScenario.description}
             </p>
           </div>
-          <div className="rounded-lg border bg-card p-4">
+          <div className="cf-surface p-5 sm:p-6">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <BriefcaseBusiness aria-hidden="true" className="size-4" />
               Selected opportunity
@@ -223,7 +223,7 @@ export function TrialDayPage() {
               Original job location: {scenario.jobContext.originalJobLocation}
             </p>
           </div>
-          <div className="rounded-lg border bg-card p-4">
+          <div className="cf-surface p-5 sm:p-6">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <WalletCards aria-hidden="true" className="size-4" />
               Salary and housing model
@@ -236,7 +236,7 @@ export function TrialDayPage() {
               rent · {scenario.rentBurdenPercent}% burden
             </p>
           </div>
-          <div className="rounded-lg border bg-card p-4 sm:col-span-2">
+          <div className="cf-surface p-5 sm:col-span-2 sm:p-6">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <Route aria-hidden="true" className="size-4" />
               One-way commute
@@ -248,8 +248,8 @@ export function TrialDayPage() {
         </dl>
       </section>
 
-      <section aria-labelledby="trial-priorities-title" className="mt-10">
-        <h2 className="text-xl font-semibold" id="trial-priorities-title">
+      <section aria-labelledby="trial-priorities-title" className="mt-12">
+        <h2 className="cf-section-title" id="trial-priorities-title">
           Your four confirmed priorities
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -258,7 +258,7 @@ export function TrialDayPage() {
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {selectedPriorities.map((priority) => (
-            <li className="rounded-lg border bg-card p-4" key={priority}>
+            <li className="cf-surface p-5" key={priority}>
               <div className="flex items-center justify-between gap-3">
                 <span className="font-medium">{getPriorityLabel(priority)}</span>
                 <span className="text-sm font-semibold tabular-nums">
@@ -277,15 +277,15 @@ export function TrialDayPage() {
 
       <section
         aria-labelledby="attention-title"
-        className="mt-10 rounded-xl border bg-muted/30 p-6"
+        className="mt-12 rounded-2xl border border-warning/25 bg-warning/[0.055] p-6 shadow-[var(--shadow-1)] sm:p-8"
       >
         <div className="flex items-start gap-3">
           <CircleAlert
             aria-hidden="true"
-            className="mt-0.5 size-5 shrink-0 text-muted-foreground"
+            className="mt-0.5 size-5 shrink-0 text-warning"
           />
           <div>
-            <h2 className="text-xl font-semibold" id="attention-title">
+            <h2 className="cf-section-title" id="attention-title">
               What to Pay Attention To
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -296,7 +296,7 @@ export function TrialDayPage() {
         </div>
         <ul className="mt-5 space-y-3">
           {attentionPoints.map((point) => (
-            <li className="rounded-lg border bg-background p-4" key={point.id}>
+            <li className="rounded-xl border border-border/80 bg-card/80 p-5" key={point.id}>
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-medium">{point.title}</p>
                 <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
@@ -311,8 +311,8 @@ export function TrialDayPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="timeline-title" className="mt-10">
-        <h2 className="text-xl font-semibold" id="timeline-title">
+      <section aria-labelledby="timeline-title" className="mt-12">
+        <h2 className="cf-section-title" id="timeline-title">
           Trial Day timeline
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -330,7 +330,7 @@ export function TrialDayPage() {
 
       <nav
         aria-label="Trial Day navigation"
-        className="mt-12 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+        className="cf-navigation"
       >
         <Button
           onClick={() => navigate('/results')}

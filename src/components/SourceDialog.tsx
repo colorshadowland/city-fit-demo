@@ -28,7 +28,7 @@ export function SourceDialog({ result }: SourceDialogProps) {
           Review demo sources
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-xl">
+      <DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{result.destinationCityName} evidence</DialogTitle>
           <DialogDescription>
@@ -37,12 +37,12 @@ export function SourceDialog({ result }: SourceDialogProps) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-3">
+        <div className="divide-y divide-border/70 overflow-hidden rounded-xl border border-border/80 bg-muted/30">
           {sources.map((source) => (
-            <section className="rounded-lg border p-4" key={source.id}>
+            <section className="bg-card/70 p-5" key={source.id}>
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-sm font-semibold">{source.factor}</h3>
-                <span className="shrink-0 rounded-full bg-muted px-2 py-1 text-xs text-muted-foreground">
+                <span className="cf-meta-badge shrink-0">
                   Demo data
                 </span>
               </div>

@@ -46,7 +46,7 @@ export function CityResultCard({
   return (
     <article
       aria-label={`${result.destinationCityName} result card`}
-      className="h-full [perspective:1400px]"
+      className="h-full min-h-[56rem] [perspective:1600px] xl:min-h-[64rem]"
     >
       <motion.div
         animate={{ rotateY: showsBack ? 180 : 0 }}
@@ -55,7 +55,7 @@ export function CityResultCard({
         transition={
           reduceMotion
             ? { duration: 0 }
-            : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+            : { duration: 0.52, ease: [0.22, 1, 0.36, 1] }
         }
       >
         <div

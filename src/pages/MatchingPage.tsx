@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { PageHero } from '@/components/PageHero'
@@ -43,7 +43,7 @@ function MatchingFallback({
         titleId="matching-access-title"
       />
       <button
-        className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="cf-primary-action mt-8"
         onClick={onAction}
         type="button"
       >
@@ -319,11 +319,19 @@ export function MatchingPage() {
   return (
     <section
       aria-labelledby="matching-title"
-      className="mx-auto max-w-xl py-10 text-center"
+      className="mx-auto max-w-2xl py-6 text-center sm:py-12"
     >
-      <p className="text-sm font-medium text-muted-foreground">Matching</p>
+      <div className="mx-auto grid size-16 place-items-center rounded-2xl border border-primary/15 bg-primary/[0.065] text-primary shadow-[var(--shadow-2)]">
+        <motion.div
+          animate={reduceMotion ? undefined : { opacity: [0.65, 1, 0.65], scale: [0.96, 1.04, 0.96] }}
+          transition={{ duration: 1.8, ease: 'easeInOut', repeat: Infinity }}
+        >
+          <Sparkles aria-hidden="true" className="size-7" />
+        </motion.div>
+      </div>
+      <p className="cf-eyebrow mt-8">Matching</p>
       <h1
-        className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+        className="mt-4 text-4xl font-semibold leading-tight tracking-[-0.05em] sm:text-5xl"
         id="matching-title"
       >
         Finding your strongest city scenarios
@@ -332,7 +340,7 @@ export function MatchingPage() {
         <AnimatePresence mode="wait">
           <motion.p
             animate={{ opacity: 1, y: 0 }}
-            className="text-lg font-medium"
+            className="text-lg font-medium text-foreground/85"
             exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
             initial={reduceMotion ? false : { opacity: 0, y: 4 }}
             key={matchingMessages[messageIndex]}
@@ -347,7 +355,7 @@ export function MatchingPage() {
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={progress}
-        className="mt-5 h-2 overflow-hidden rounded-full bg-border"
+        className="mx-auto mt-5 h-1.5 max-w-lg overflow-hidden rounded-full bg-border/80"
         role="progressbar"
       >
         <motion.div
@@ -359,7 +367,7 @@ export function MatchingPage() {
           }}
         />
       </div>
-      <p className="mt-6 text-xs leading-5 text-muted-foreground">
+      <p className="mx-auto mt-6 max-w-lg text-xs leading-5 text-muted-foreground">
         {destinationDataNotice}
       </p>
     </section>

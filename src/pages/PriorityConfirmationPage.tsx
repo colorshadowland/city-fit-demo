@@ -41,7 +41,7 @@ function PriorityFallback({
         titleId="priority-access-title"
       />
       <button
-        className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="cf-primary-action mt-8"
         onClick={onAction}
         type="button"
       >
@@ -188,22 +188,22 @@ export function PriorityConfirmationPage() {
         titleId="priority-confirmation-title"
       />
 
-      <div className="mt-8 flex items-end justify-between gap-4">
+      <div className="mt-12 flex items-end justify-between gap-4">
         <div>
-          <h2 className="font-semibold">Your City Fit Elements</h2>
+          <h2 className="cf-section-title">Your City Fit Elements</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Raw questionnaire scores only. Priority bonuses are applied later.
           </p>
         </div>
         <p
           aria-live="polite"
-          className="shrink-0 text-sm font-medium text-muted-foreground"
+          className="cf-meta-badge shrink-0"
         >
           {activePriorities.length} of {requiredPriorityCount} selected
         </p>
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {priorityElements.map((element) => {
           const isSelected = activePriorities.includes(element.id)
           const isDisabled =
@@ -224,10 +224,10 @@ export function PriorityConfirmationPage() {
 
       <nav
         aria-label="Priority confirmation navigation"
-        className="mt-10 flex items-center justify-between gap-4 border-t pt-6"
+        className="cf-navigation"
       >
         <button
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-secondary-action"
           onClick={() => navigate('/questionnaire')}
           type="button"
         >
@@ -236,10 +236,8 @@ export function PriorityConfirmationPage() {
         </button>
         <button
           className={cn(
-            'inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            hasRequiredPriorities
-              ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-              : 'cursor-not-allowed bg-muted text-muted-foreground',
+            'cf-primary-action',
+            !hasRequiredPriorities && 'cursor-not-allowed',
           )}
           disabled={!hasRequiredPriorities}
           onClick={handleContinueToConstraints}

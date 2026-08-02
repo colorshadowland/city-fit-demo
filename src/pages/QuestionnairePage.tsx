@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { PageHero } from '@/components/PageHero'
 import { QuestionCard } from '@/components/QuestionCard'
@@ -15,6 +16,7 @@ const minimumJobSelection = 2
 
 export function QuestionnairePage() {
   const navigate = useNavigate()
+  const reduceMotion = useReducedMotion()
   const selectedJobIds = useJobSelectionStore((state) => state.selectedJobIds)
   const answers = useQuestionnaireStore((state) => state.answers)
   const currentQuestionIndex = useQuestionnaireStore(
@@ -44,7 +46,7 @@ export function QuestionnairePage() {
           titleId="questionnaire-access-title"
         />
         <Link
-          className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-primary-action mt-8"
           to="/jobs"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
@@ -88,25 +90,32 @@ export function QuestionnairePage() {
         currentQuestion={currentQuestionIndex + 1}
         totalQuestions={questions.length}
       />
-      <QuestionCard
-        onSelect={(option) => answerQuestion(currentQuestion.id, option)}
-        question={currentQuestion}
-        selectedOptionId={currentAnswer?.optionId}
-      />
-
-      {isRiskQuestion && currentAnswer && (
-        <RiskTreatmentSelector
-          onChange={setRiskTreatment}
-          value={riskTreatment}
+      <motion.div
+        animate={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+        key={currentQuestion.id}
+        transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <QuestionCard
+          onSelect={(option) => answerQuestion(currentQuestion.id, option)}
+          question={currentQuestion}
+          selectedOptionId={currentAnswer?.optionId}
         />
-      )}
+
+        {isRiskQuestion && currentAnswer && (
+          <RiskTreatmentSelector
+            onChange={setRiskTreatment}
+            value={riskTreatment}
+          />
+        )}
+      </motion.div>
 
       <nav
         aria-label="Question navigation"
-        className="mt-10 flex items-center justify-between gap-4 border-t pt-6"
+        className="cf-navigation"
       >
         <button
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-secondary-action"
           onClick={handleBack}
           type="button"
         >
@@ -115,10 +124,8 @@ export function QuestionnairePage() {
         </button>
         <button
           className={cn(
-            'inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            canContinue
-              ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-              : 'cursor-not-allowed bg-muted text-muted-foreground',
+            'cf-primary-action',
+            !canContinue && 'cursor-not-allowed',
           )}
           disabled={!canContinue}
           onClick={handleNext}

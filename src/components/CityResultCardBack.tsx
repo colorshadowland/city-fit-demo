@@ -14,12 +14,12 @@ type CityResultCardBackProps = {
 
 function getRiskStyles(risk: HiddenRisk) {
   if (risk.severity === 'high') {
-    return 'border-foreground/30 bg-muted/70'
+    return 'border-danger/20 bg-danger/[0.045]'
   }
 
-  if (risk.severity === 'medium') return 'border-border bg-muted/40'
+  if (risk.severity === 'medium') return 'border-warning/25 bg-warning/[0.055]'
 
-  return 'border-border bg-background'
+  return 'border-border/80 bg-background/75'
 }
 
 export function CityResultCardBack({
@@ -32,10 +32,10 @@ export function CityResultCardBack({
   const scenario = result.bestScenario.livingScenario
 
   return (
-    <div className="flex h-full flex-col rounded-xl border bg-card p-5">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-6 shadow-[var(--shadow-2)]">
       <button
         aria-label={`Back to fit reasons for ${result.destinationCityName}`}
-        className="inline-flex h-9 w-fit items-center justify-center gap-2 rounded-md border bg-background px-3 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="cf-secondary-action min-h-9 w-fit px-3.5 py-1.5 text-xs"
         onClick={onShowFront}
         ref={actionRef}
         type="button"
@@ -44,11 +44,11 @@ export function CityResultCardBack({
         Back to Fit Reasons
       </button>
 
-      <div className="mt-6 border-b pb-5">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <div className="mt-6 border-b border-border/70 pb-6">
+        <p className="cf-eyebrow">
           {result.destinationCityName}
         </p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em]">
           Before You Decide
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -58,22 +58,22 @@ export function CityResultCardBack({
       </div>
 
       <section className="mt-5" aria-label="Hidden Risks">
-        <h3 className="font-semibold">Hidden Risks</h3>
+        <h3 className="text-lg font-semibold tracking-[-0.02em]">Hidden Risks</h3>
         <div className="mt-3 space-y-3">
           {hiddenRisks.map((risk) => (
             <article
-              className={cn('rounded-lg border p-4', getRiskStyles(risk))}
+              className={cn('rounded-xl border p-4', getRiskStyles(risk))}
               key={risk.id}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex gap-2">
                   <AlertTriangle
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                    className="mt-0.5 size-4 shrink-0 text-warning"
                   />
                   <h4 className="text-sm font-semibold">{risk.title}</h4>
                 </div>
-                <span className="shrink-0 rounded-full border bg-background px-2 py-1 text-[0.6875rem] font-medium text-muted-foreground">
+                <span className="shrink-0 rounded-full border border-border/80 bg-background/80 px-2.5 py-1 text-[0.6875rem] font-semibold text-muted-foreground">
                   {risk.treatmentLabel}
                 </span>
               </div>
@@ -107,10 +107,10 @@ export function CityResultCardBack({
         </div>
       </section>
 
-      <section className="mt-6 rounded-lg border p-4" aria-label="Evidence summary">
+      <section className="mt-6 rounded-xl border border-border/80 bg-muted/35 p-5" aria-label="Evidence summary">
         <div className="flex items-center justify-between gap-3">
           <h3 className="font-semibold">Evidence</h3>
-          <span className="rounded-full bg-muted px-2 py-1 text-xs text-muted-foreground">
+          <span className="cf-meta-badge">
             Demo data
           </span>
         </div>
@@ -134,7 +134,7 @@ export function CityResultCardBack({
       </section>
 
       <button
-        className="mt-auto inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="cf-primary-action mt-auto w-full"
         onClick={onTrial}
         type="button"
       >

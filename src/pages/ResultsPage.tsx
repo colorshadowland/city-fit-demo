@@ -73,7 +73,7 @@ export function ResultsPage() {
           titleId="results-access-title"
         />
         <button
-          className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-primary-action mt-8"
           onClick={() => navigate('/city-type')}
           type="button"
         >
@@ -86,16 +86,16 @@ export function ResultsPage() {
 
   return (
     <section aria-labelledby="results-title">
-      <div className="flex flex-col gap-5 border-b pb-8 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Results</p>
+          <p className="cf-eyebrow">Results</p>
           <h1
-            className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+            className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-6xl"
             id="results-title"
           >
             Your Top 3 City Fit Scenarios
           </h1>
-          <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
             These results compare your selected job opportunities with
             practical living scenarios in Fukuoka, Hiroshima, and Nagasaki.
           </p>
@@ -104,12 +104,12 @@ export function ResultsPage() {
             choose the option that feels right for you.
           </p>
         </div>
-        <span className="w-fit shrink-0 rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+        <span className="cf-meta-badge w-fit shrink-0">
           Local deterministic demo data
         </span>
       </div>
 
-      <div className="mt-8 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
         {cityMatchResults.map((result) => {
           const resultId = result.bestScenario.evaluationId
 
@@ -135,10 +135,10 @@ export function ResultsPage() {
 
       <nav
         aria-label="Results navigation"
-        className="mt-10 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+        className="cf-navigation"
       >
         <button
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-secondary-action"
           onClick={() => navigate('/city-type')}
           type="button"
         >
@@ -146,7 +146,7 @@ export function ResultsPage() {
           Back to City Type
         </button>
         <button
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-secondary-action"
           onClick={() => {
             setPriorityStep(1)
             navigate('/priorities')

@@ -71,14 +71,14 @@ export function PersonalConstraintsStep({
 
       <p
         aria-live="polite"
-        className="mt-6 text-sm font-medium text-muted-foreground"
+        className="cf-meta-badge mt-7"
       >
         {completedConstraintCount} of 3 limits selected
       </p>
 
-      <div className="mt-8 space-y-10">
-        <fieldset>
-          <legend className="font-semibold leading-6">
+      <div className="mt-8 space-y-5">
+        <fieldset className="cf-surface p-6 sm:p-7">
+          <legend className="px-1 text-lg font-semibold leading-7 tracking-[-0.02em]">
             What is the maximum share of your monthly take-home pay you would
             accept for rent?
           </legend>
@@ -96,8 +96,8 @@ export function PersonalConstraintsStep({
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend className="font-semibold leading-6">
+        <fieldset className="cf-surface p-6 sm:p-7">
+          <legend className="px-1 text-lg font-semibold leading-7 tracking-[-0.02em]">
             What is the longest one-way commute you would usually accept?
           </legend>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -114,8 +114,8 @@ export function PersonalConstraintsStep({
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend className="font-semibold leading-6">
+        <fieldset className="cf-surface p-6 sm:p-7">
+          <legend className="px-1 text-lg font-semibold leading-7 tracking-[-0.02em]">
             How much would you accept depending on a car for everyday travel?
           </legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -135,10 +135,10 @@ export function PersonalConstraintsStep({
 
       <nav
         aria-label="Personal Constraints navigation"
-        className="mt-10 flex items-center justify-between gap-4 border-t pt-6"
+        className="cf-navigation"
       >
         <button
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-secondary-action"
           onClick={onBack}
           type="button"
         >
@@ -147,10 +147,8 @@ export function PersonalConstraintsStep({
         </button>
         <button
           className={cn(
-            'inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            hasCompletedConstraints
-              ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-              : 'cursor-not-allowed bg-muted text-muted-foreground',
+            'cf-primary-action',
+            !hasCompletedConstraints && 'cursor-not-allowed',
           )}
           disabled={!hasCompletedConstraints}
           onClick={onContinue}

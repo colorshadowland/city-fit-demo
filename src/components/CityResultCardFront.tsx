@@ -40,33 +40,33 @@ export function CityResultCardFront({
   const fitReasons = formatFitReasons(result)
 
   return (
-    <div className="flex h-full flex-col rounded-xl border bg-card p-5">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-6 shadow-[var(--shadow-2)]">
       <div className="flex items-start justify-between gap-4">
-        <span className="rounded-full border bg-muted px-2.5 py-1 text-xs font-semibold">
+        <span className="grid size-10 place-items-center rounded-full border border-border/80 bg-muted text-sm font-semibold tabular-nums shadow-[var(--shadow-1)]">
           #{result.rank}
         </span>
         <div className="text-right">
-          <p className="text-3xl font-semibold tracking-tight">
+          <p className="text-4xl font-semibold tracking-[-0.05em] text-primary tabular-nums">
             {result.matchScore}%
           </p>
           <p className="text-xs text-muted-foreground">match</p>
         </div>
       </div>
 
-      <div className="mt-5 border-b pb-5">
+      <div className="mt-6 border-b border-border/70 pb-6">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           Modeled destination
         </p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+        <h2 className="mt-2 text-4xl font-semibold tracking-[-0.05em]">
           {result.destinationCityName}
         </h2>
       </div>
 
-      <section className="mt-5" aria-label="Selected opportunity">
+      <section className="mt-6" aria-label="Selected opportunity">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           Selected opportunity
         </p>
-        <h3 className="mt-2 font-semibold">{jobContext.roleTitle}</h3>
+        <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em]">{jobContext.roleTitle}</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           {jobContext.companyName}
         </p>
@@ -102,7 +102,7 @@ export function CityResultCardFront({
       </section>
 
       <section
-        className="mt-6 rounded-lg bg-muted/50 p-4"
+        className="mt-6 rounded-xl border border-border/65 bg-muted/45 p-5"
         aria-label="Living scenario"
       >
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -140,14 +140,14 @@ export function CityResultCardFront({
         </p>
       </section>
 
-      <section className="mt-6" aria-label="Strongest fit reasons">
-        <h3 className="font-semibold">Why it fits</h3>
+      <section className="mt-7" aria-label="Strongest fit reasons">
+        <h3 className="text-lg font-semibold tracking-[-0.02em]">Why it fits</h3>
         <ol className="mt-3 space-y-4">
           {fitReasons.map((reason) => (
             <li className="flex gap-2 text-sm" key={reason.element}>
               <CheckCircle2
                 aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                className="mt-0.5 size-4 shrink-0 text-primary"
               />
               <div>
                 <p className="font-medium">
@@ -166,12 +166,12 @@ export function CityResultCardFront({
       </section>
 
       <div className="mt-auto pt-6">
-        <p className="border-t pt-4 text-sm text-muted-foreground">
+        <p className="border-t border-border/70 pt-5 text-sm font-medium text-muted-foreground">
           {getWarningSummary(result)}
         </p>
         <button
           aria-label={`See trade-offs for ${result.destinationCityName}`}
-          className="mt-4 inline-flex h-10 w-full items-center justify-center rounded-md border bg-background px-4 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-secondary-action mt-4 w-full"
           onClick={onShowBack}
           ref={actionRef}
           type="button"

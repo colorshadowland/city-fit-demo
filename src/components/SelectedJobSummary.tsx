@@ -8,10 +8,10 @@ type SelectedJobSummaryProps = {
 
 export function SelectedJobSummary({ job }: SelectedJobSummaryProps) {
   return (
-    <article className="rounded-lg border bg-card p-4">
+    <article className="rounded-xl border border-border/75 bg-card p-5 shadow-[var(--shadow-1)]">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-          <h3 className="font-semibold">{job.roleTitle}</h3>
+          <h3 className="font-semibold tracking-[-0.015em]">{job.roleTitle}</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             {job.companyName}
           </p>

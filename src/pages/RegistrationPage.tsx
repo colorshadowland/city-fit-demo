@@ -15,14 +15,14 @@ import {
 function RegistrationAccessFallback({ onBack }: { onBack: () => void }) {
   return (
     <section aria-labelledby="registration-access-title">
-      <p className="text-sm font-medium text-muted-foreground">Registration</p>
+      <p className="cf-eyebrow">Registration</p>
       <h1
-        className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+        className="cf-page-title"
         id="registration-access-title"
       >
         Choose a valid City Fit Trial first
       </h1>
-      <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+      <p className="cf-lead">
         Review a result’s trade-offs, open its Trial Day, and continue from that
         page before recording demo interest.
       </p>
@@ -131,24 +131,24 @@ export function RegistrationPage() {
 
   return (
     <section aria-labelledby="registration-title">
-      <div className="border-b pb-8">
+      <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium text-muted-foreground">
+          <p className="cf-eyebrow">
             Mock Trial Day registration
           </p>
-          <span className="rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+          <span className="cf-meta-badge">
             Frontend-only demo
           </span>
         </div>
         <h1
-          className="mt-3 text-3xl font-semibold tracking-tight outline-none sm:text-4xl"
+          className="mt-4 text-4xl font-semibold leading-[1.02] tracking-[-0.05em] outline-none sm:text-6xl"
           id="registration-title"
           ref={headingRef}
           tabIndex={-1}
         >
           Register Your Interest
         </h1>
-        <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
           Choose a demo date and record your interest in this City Fit Trial.
           No booking or personal data will be submitted.
         </p>
@@ -161,11 +161,11 @@ export function RegistrationPage() {
         />
       </div>
 
-      <form className="mt-10 space-y-8" noValidate onSubmit={handleSubmit}>
+      <form className="cf-surface mt-10 space-y-9 p-6 sm:p-8" noValidate onSubmit={handleSubmit}>
         <fieldset
           aria-describedby={dateTouched ? 'trial-date-error' : undefined}
         >
-          <legend className="font-semibold">Choose a demo date</legend>
+          <legend className="text-lg font-semibold tracking-[-0.02em]">Choose a demo date</legend>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             These fixed dates come from the selected local Trial Day data. No
             capacity is reserved.
@@ -222,7 +222,7 @@ export function RegistrationPage() {
                 : 'display-name-help display-name-count'
             }
             aria-invalid={displayNameError ? 'true' : undefined}
-            className="mt-3 h-11 w-full rounded-md border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-3 h-12 w-full rounded-xl border border-input bg-background px-4 text-base shadow-[var(--shadow-1)] outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus-visible:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50"
             id="display-name"
             maxLength={30}
             onBlur={() => setDisplayNameTouched(true)}
@@ -245,14 +245,14 @@ export function RegistrationPage() {
           )}
         </div>
 
-        <div className="rounded-lg border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">
+        <div className="rounded-xl border border-primary/15 bg-primary/[0.045] p-5 text-sm leading-6 text-muted-foreground">
           Confirming records local demo interest only. It does not create a
           booking, reserve capacity, send data, or contact an organizer.
         </div>
 
         <nav
           aria-label="Registration navigation"
-          className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+          className="cf-navigation"
         >
           <Button
             onClick={() => navigate('/trial')}

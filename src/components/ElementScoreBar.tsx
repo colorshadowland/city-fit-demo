@@ -19,17 +19,17 @@ export function ElementScoreBar({
   const percentage = (score / maximumScore) * 100
 
   return (
-    <div>
+    <div className="rounded-xl bg-muted/45 p-4">
       <div className="flex items-center justify-between gap-4 text-sm">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium">{element.displayName}</span>
           {isTopElement && (
-            <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
+            <span className="rounded-full border border-primary/25 bg-primary/[0.055] px-2.5 py-0.5 text-xs font-medium text-primary">
               Strongest
             </span>
           )}
           {isPriority && (
-            <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+            <span className="rounded-full bg-background px-2.5 py-0.5 text-xs text-muted-foreground shadow-[var(--shadow-1)]">
               Priority +2
             </span>
           )}
@@ -41,13 +41,14 @@ export function ElementScoreBar({
         aria-valuemax={maximumScore}
         aria-valuemin={0}
         aria-valuenow={score}
-        className="mt-2 h-2 overflow-hidden rounded-full bg-border"
+        className="mt-3 h-2 overflow-hidden rounded-full bg-border/80"
         role="progressbar"
       >
         <div
           className={cn(
             'h-full rounded-full',
-            isTopElement ? 'bg-primary' : 'bg-muted-foreground/60',
+            'transition-[width] duration-500 ease-out motion-reduce:transition-none',
+            isTopElement ? 'bg-primary' : 'bg-muted-foreground/45',
           )}
           style={{ width: `${percentage}%` }}
         />

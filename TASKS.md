@@ -493,6 +493,27 @@ Replace the entire visual language without changing routes, business logic, stat
 - [ ] Lint passes
 - [ ] Visual consistency review
 
+## Visual Iteration 14A — Apple-inspired
+
+- [x] Global theme
+- [x] Typography
+- [x] Spacing
+- [x] Border radius
+- [x] Shadows
+- [x] Buttons
+- [x] Cards
+- [x] Forms
+- [x] Progress indicator
+- [x] Navigation
+- [x] Dialogs
+- [x] Page transitions
+- [x] Card transitions
+- [x] Loading animations
+- [x] All application pages
+- [x] Build
+- [x] Lint
+- [x] Happy-path validation
+
 ## Iteration Rule
 
 Milestone 14 may be repeated multiple times.

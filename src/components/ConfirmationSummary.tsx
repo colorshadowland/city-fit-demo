@@ -18,16 +18,18 @@ export function ConfirmationSummary({
   return (
     <section
       aria-labelledby="confirmation-summary-title"
-      className="rounded-xl border bg-card p-6"
+      className="cf-surface p-6 sm:p-8"
     >
       <div className="flex items-start gap-3">
-        <CheckCircle2 aria-hidden="true" className="mt-0.5 size-6" />
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-success/10 text-success">
+          <CheckCircle2 aria-hidden="true" className="size-6" />
+        </span>
         <div>
           <p className="text-sm font-medium text-muted-foreground">
             Demo interest confirmed
           </p>
           <h2
-            className="mt-1 text-2xl font-semibold"
+            className="mt-1 text-3xl font-semibold tracking-[-0.04em]"
             id="confirmation-summary-title"
           >
             {result.destinationCityName}
@@ -36,11 +38,11 @@ export function ConfirmationSummary({
       </div>
 
       <dl className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg bg-muted/50 p-4 sm:col-span-2">
+        <div className="rounded-xl bg-muted/55 p-4 sm:col-span-2">
           <dt className="text-xs text-muted-foreground">Trial Day</dt>
           <dd className="mt-1 font-medium">{trialDefinition.title}</dd>
         </div>
-        <div className="rounded-lg bg-muted/50 p-4">
+        <div className="rounded-xl bg-muted/55 p-4">
           <dt className="text-xs text-muted-foreground">Demo date</dt>
           <dd className="mt-1 font-medium">
             <time dateTime={registration.selectedDate}>
@@ -48,14 +50,14 @@ export function ConfirmationSummary({
             </time>
           </dd>
         </div>
-        <div className="rounded-lg bg-muted/50 p-4">
+        <div className="rounded-xl bg-muted/55 p-4">
           <dt className="text-xs text-muted-foreground">Participants</dt>
           <dd className="mt-1 font-medium">
             {registration.participants}{' '}
             {registration.participants === 1 ? 'person' : 'people'}
           </dd>
         </div>
-        <div className="rounded-lg bg-muted/50 p-4 sm:col-span-2">
+        <div className="rounded-xl bg-muted/55 p-4 sm:col-span-2">
           <dt className="text-xs text-muted-foreground">Display name</dt>
           <dd className="mt-1 font-medium">{registration.displayName}</dd>
         </div>

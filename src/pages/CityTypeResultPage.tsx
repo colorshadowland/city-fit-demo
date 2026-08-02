@@ -37,7 +37,7 @@ function CityTypeFallback({
         titleId="city-type-access-title"
       />
       <button
-        className="mt-8 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="cf-primary-action mt-8"
         onClick={onAction}
         type="button"
       >
@@ -205,35 +205,38 @@ export function CityTypeResultPage() {
 
   return (
     <section aria-labelledby="city-type-title">
-      <p className="text-sm font-medium text-muted-foreground">
+      <div className="cf-surface relative overflow-hidden p-7 sm:p-10 lg:p-12">
+      <div aria-hidden="true" className="absolute -right-20 -top-24 size-64 rounded-full bg-primary/[0.07] blur-3xl" />
+      <p className="cf-eyebrow relative">
         Your City Fit preference profile
       </p>
       <h1
-        className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+        className="relative mt-4 max-w-3xl text-4xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-6xl"
         id="city-type-title"
       >
         {cityTypeResult.name}
       </h1>
-      <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+      <p className="relative mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
         {cityTypeResult.description}
       </p>
 
-      <p className="mt-8 rounded-lg border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">
+      <p className="relative mt-8 max-w-3xl rounded-xl border border-border/70 bg-background/60 p-4 text-sm leading-6 text-muted-foreground">
         This is a preference profile—not a diagnosis, personality test,
         destiny, or final recommendation. It will guide the next city
         comparison.
       </p>
+      </div>
 
-      <section aria-labelledby="strongest-elements-title" className="mt-10">
-        <h2 className="font-semibold" id="strongest-elements-title">
+      <section aria-labelledby="strongest-elements-title" className="mt-12">
+        <h2 className="cf-section-title" id="strongest-elements-title">
           Your two strongest Elements
         </h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {topElementDefinitions.map(
             (element) =>
               element && (
-                <div className="rounded-lg border bg-card p-4" key={element.id}>
-                  <p className="font-semibold">{element.displayName}</p>
+                <div className="cf-surface p-6" key={element.id}>
+                  <p className="text-lg font-semibold tracking-[-0.02em]">{element.displayName}</p>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">
                     {element.description}
                   </p>
@@ -243,16 +246,16 @@ export function CityTypeResultPage() {
         </div>
       </section>
 
-      <section aria-labelledby="score-breakdown-title" className="mt-10">
+      <section aria-labelledby="score-breakdown-title" className="mt-12">
         <div>
-          <h2 className="font-semibold" id="score-breakdown-title">
+          <h2 className="cf-section-title" id="score-breakdown-title">
             Final Element scores
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Questionnaire totals with the +2 confirmed-priority bonuses.
           </p>
         </div>
-        <div className="mt-5 space-y-5 rounded-lg border bg-card p-5">
+        <div className="cf-surface mt-5 grid gap-3 p-5 sm:p-6">
           {priorityElements.map((element) => (
             <ElementScoreBar
               element={element}
@@ -273,10 +276,10 @@ export function CityTypeResultPage() {
 
       <nav
         aria-label="City Type navigation"
-        className="mt-10 flex items-center justify-between gap-4 border-t pt-6"
+        className="cf-navigation"
       >
         <button
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-secondary-action"
           onClick={() => {
             setPriorityStep(2)
             navigate('/priorities')
@@ -287,7 +290,7 @@ export function CityTypeResultPage() {
           Back
         </button>
         <button
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="cf-primary-action"
           onClick={() => navigate('/matching')}
           type="button"
         >
