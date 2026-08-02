@@ -1,0 +1,163 @@
+import type { DestinationCity } from '@/types/matching'
+
+export const destinationDataNotice =
+  'All residential names, rents, commutes, and scores are fictional demo data and are not verified real-world statistics.'
+
+export const destinationCities = [
+  {
+    id: 'fukuoka',
+    name: 'Fukuoka',
+    description: 'Fictional demo scenarios representing two living patterns.',
+    demoData: true,
+    livingScenarios: [
+      {
+        id: 'fukuoka-central-link-demo',
+        cityId: 'fukuoka',
+        areaName: 'Central Link Demo Area',
+        monthlyRent: 82_000,
+        commuteMinutes: 22,
+        transportationDependence: 'low',
+        socialSafetyRisk: 'low',
+        baseElementScores: {
+          housing: 76,
+          mobility: 94,
+          career: 88,
+          dailyLife: 95,
+          socialFit: 86,
+          resilience: 80,
+        },
+        description:
+          'A fictional well-connected area with quick access to work and daily services.',
+        updatedAt: '2026-08-03',
+        providerType: 'fictional_demo_dataset',
+        demoData: true,
+      },
+      {
+        id: 'fukuoka-green-terrace-demo',
+        cityId: 'fukuoka',
+        areaName: 'Green Terrace Demo Area',
+        monthlyRent: 112_000,
+        commuteMinutes: 42,
+        transportationDependence: 'medium',
+        socialSafetyRisk: 'high',
+        baseElementScores: {
+          housing: 90,
+          mobility: 72,
+          career: 74,
+          dailyLife: 82,
+          socialFit: 78,
+          resilience: 86,
+        },
+        description:
+          'A fictional larger residential home with a longer mixed-mode commute.',
+        updatedAt: '2026-08-03',
+        providerType: 'fictional_demo_dataset',
+        demoData: true,
+      },
+    ],
+  },
+  {
+    id: 'hiroshima',
+    name: 'Hiroshima',
+    description: 'Fictional demo scenarios representing two living patterns.',
+    demoData: true,
+    livingScenarios: [
+      {
+        id: 'hiroshima-river-gate-demo',
+        cityId: 'hiroshima',
+        areaName: 'River Gate Demo Area',
+        monthlyRent: 80_000,
+        commuteMinutes: 25,
+        transportationDependence: 'low',
+        socialSafetyRisk: 'low',
+        baseElementScores: {
+          housing: 80,
+          mobility: 90,
+          career: 84,
+          dailyLife: 91,
+          socialFit: 90,
+          resilience: 91,
+        },
+        description:
+          'A fictional connected neighborhood balancing daily access and dependable services.',
+        updatedAt: '2026-08-03',
+        providerType: 'fictional_demo_dataset',
+        demoData: true,
+      },
+      {
+        id: 'hiroshima-hillside-calm-demo',
+        cityId: 'hiroshima',
+        areaName: 'Hillside Calm Demo Area',
+        monthlyRent: 102_000,
+        commuteMinutes: 40,
+        transportationDependence: 'high',
+        socialSafetyRisk: 'medium',
+        baseElementScores: {
+          housing: 92,
+          mobility: 68,
+          career: 70,
+          dailyLife: 78,
+          socialFit: 94,
+          resilience: 93,
+        },
+        description:
+          'A fictional quieter residential home with greater space and car dependence.',
+        updatedAt: '2026-08-03',
+        providerType: 'fictional_demo_dataset',
+        demoData: true,
+      },
+    ],
+  },
+  {
+    id: 'nagasaki',
+    name: 'Nagasaki',
+    description: 'Fictional demo scenarios representing two living patterns.',
+    demoData: true,
+    livingScenarios: [
+      {
+        id: 'nagasaki-bay-connector-demo',
+        cityId: 'nagasaki',
+        areaName: 'Bay Connector Demo Area',
+        monthlyRent: 72_000,
+        commuteMinutes: 28,
+        transportationDependence: 'low',
+        socialSafetyRisk: 'low',
+        baseElementScores: {
+          housing: 86,
+          mobility: 84,
+          career: 76,
+          dailyLife: 88,
+          socialFit: 91,
+          resilience: 90,
+        },
+        description:
+          'A fictional transit-linked area with nearby essentials and a compact commute.',
+        updatedAt: '2026-08-03',
+        providerType: 'fictional_demo_dataset',
+        demoData: true,
+      },
+      {
+        id: 'nagasaki-garden-slope-demo',
+        cityId: 'nagasaki',
+        areaName: 'Garden Slope Demo Area',
+        monthlyRent: 94_000,
+        commuteMinutes: 48,
+        transportationDependence: 'high',
+        socialSafetyRisk: 'high',
+        baseElementScores: {
+          housing: 95,
+          mobility: 60,
+          career: 65,
+          dailyLife: 80,
+          socialFit: 82,
+          resilience: 94,
+        },
+        description:
+          'A fictional larger hillside home with a longer, car-oriented commute.',
+        updatedAt: '2026-08-03',
+        providerType: 'fictional_demo_dataset',
+        demoData: true,
+      },
+    ],
+  },
+] satisfies DestinationCity[]
