@@ -12,11 +12,20 @@ export function QuestionCard({
   selectedOptionId,
   onSelect,
 }: QuestionCardProps) {
+  const titleId = `question-${question.id}-title`
+
   return (
-    <fieldset className="rounded-2xl border border-border/75 bg-card p-6 shadow-[var(--shadow-1)] sm:p-9">
-      <legend className="max-w-3xl px-1 text-2xl font-semibold leading-[1.18] tracking-[-0.035em] sm:text-4xl">
+    <div
+      aria-labelledby={titleId}
+      className="min-w-0 rounded-2xl border border-border/75 bg-card px-5 py-6 shadow-[var(--shadow-1)] min-[360px]:px-6 min-[360px]:py-7 sm:p-9"
+      role="radiogroup"
+    >
+      <h1
+        className="w-full max-w-full break-words text-[clamp(2rem,8.5vw,2.25rem)] font-semibold leading-[1.1] tracking-[-0.035em] sm:max-w-3xl sm:text-4xl sm:leading-[1.18]"
+        id={titleId}
+      >
         {question.prompt}
-      </legend>
+      </h1>
       <div className="mt-8 space-y-3.5">
         {question.options.map((option) => (
           <AnswerOption
@@ -28,6 +37,6 @@ export function QuestionCard({
           />
         ))}
       </div>
-    </fieldset>
+    </div>
   )
 }

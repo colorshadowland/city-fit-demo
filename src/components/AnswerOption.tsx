@@ -18,7 +18,7 @@ export function AnswerOption({
   return (
     <label
       className={cn(
-        'flex cursor-pointer items-center gap-4 rounded-xl border border-border/80 bg-background/65 p-4.5 transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out hover:border-foreground/15 hover:bg-card hover:shadow-[var(--shadow-1)] focus-within:ring-3 focus-within:ring-ring/35 focus-within:ring-offset-2',
+        'flex min-w-0 cursor-pointer items-center gap-4 rounded-xl border border-border/80 bg-background/65 p-4.5 transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out hover:border-foreground/15 hover:bg-card hover:shadow-[var(--shadow-1)] focus-within:ring-3 focus-within:ring-ring/35 focus-within:ring-offset-2',
         isSelected && 'border-primary/70 bg-primary/[0.055] ring-2 ring-primary/20',
       )}
     >
@@ -40,7 +40,9 @@ export function AnswerOption({
       >
         {isSelected ? <Check aria-hidden="true" className="size-4" /> : option.label}
       </span>
-      <span className="text-[1.0625rem] font-medium leading-6 tracking-[-0.01em]">{option.text}</span>
+      <span className="min-w-0 break-words text-[1.0625rem] font-medium leading-6 tracking-[-0.01em]">
+        {option.text}
+      </span>
     </label>
   )
 }

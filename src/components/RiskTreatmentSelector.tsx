@@ -13,16 +13,25 @@ export function RiskTreatmentSelector({
   onChange,
 }: RiskTreatmentSelectorProps) {
   return (
-    <fieldset className="mt-6 rounded-2xl border border-warning/25 bg-warning/[0.055] p-6 shadow-[var(--shadow-1)] sm:p-7">
-      <legend className="px-1 text-xl font-semibold tracking-[-0.025em]">{riskTreatmentPrompt}</legend>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+    <div
+      aria-labelledby="risk-treatment-title"
+      className="mt-6 min-w-0 rounded-2xl border border-warning/25 bg-warning/[0.055] px-5 py-6 shadow-[var(--shadow-1)] min-[360px]:px-6 sm:p-7"
+      role="radiogroup"
+    >
+      <h2
+        className="w-full max-w-full break-words text-xl font-semibold leading-snug tracking-[-0.025em]"
+        id="risk-treatment-title"
+      >
+        {riskTreatmentPrompt}
+      </h2>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {riskTreatmentOptions.map((option) => {
           const isSelected = value === option.value
 
           return (
             <label
               className={cn(
-                'cursor-pointer rounded-xl border border-border/80 bg-card p-5 transition-[transform,box-shadow,border-color,background-color] hover:-translate-y-0.5 hover:shadow-[var(--shadow-1)] focus-within:ring-3 focus-within:ring-ring/35 focus-within:ring-offset-2',
+                'min-w-0 cursor-pointer rounded-xl border border-border/80 bg-card p-5 transition-[transform,box-shadow,border-color,background-color] hover:-translate-y-0.5 hover:shadow-[var(--shadow-1)] focus-within:ring-3 focus-within:ring-ring/35 focus-within:ring-offset-2',
                 isSelected && 'border-primary/70 bg-primary/[0.045] ring-2 ring-primary/20',
               )}
               key={option.value}
@@ -43,13 +52,13 @@ export function RiskTreatmentSelector({
                   </span>
                 )}
               </span>
-              <span className="mt-2 block text-sm leading-6 text-muted-foreground">
+              <span className="mt-2 block min-w-0 break-words text-sm leading-6 text-muted-foreground">
                 {option.description}
               </span>
             </label>
           )
         })}
       </div>
-    </fieldset>
+    </div>
   )
 }
