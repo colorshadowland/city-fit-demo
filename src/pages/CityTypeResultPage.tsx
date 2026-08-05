@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom'
 import { ElementScoreBar } from '@/components/ElementScoreBar'
 import { PageHero } from '@/components/PageHero'
 import { priorityElements } from '@/data/elements'
-import { jobs } from '@/data/jobs'
 import { questions } from '@/data/questions'
 import { useCityTypeStore } from '@/hooks/useCityTypeStore'
 import { useJobSelectionStore } from '@/hooks/useJobSelectionStore'
@@ -14,6 +13,9 @@ import {
   applyPriorityBonus,
   determineCityType,
 } from '@/lib/cityTypeScoring'
+import { useOpportunities } from '@/hooks/useOpportunities'
+import { getElementCopy } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type CityTypeFallbackProps = {
   title: string
@@ -28,11 +30,13 @@ function CityTypeFallback({
   actionLabel,
   onAction,
 }: CityTypeFallbackProps) {
+  const { t } = useTranslation()
+
   return (
     <section aria-labelledby="city-type-access-title">
       <PageHero
         description={description}
-        eyebrow="City Type"
+        eyebrow={t('cityType.eyebrow')}
         title={title}
         titleId="city-type-access-title"
       />
@@ -79,8 +83,11 @@ export function CityTypeResultPage() {
   const setCityTypeResult = useCityTypeStore(
     (state) => state.setCityTypeResult,
   )
+  const { opportunities, userType } = useOpportunities()
+  const { t } = useTranslation()
+  const mode = userType === 'internal' ? 'internal' : 'external'
 
-  const selectedJobCount = jobs.filter((job) =>
+  const selectedJobCount = opportunities.filter((job) =>
     selectedJobIds.includes(job.id),
   ).length
   const completedQuestionCount = questions.filter((question) => {
@@ -132,10 +139,10 @@ export function CityTypeResultPage() {
   if (selectedJobCount < 2) {
     return (
       <CityTypeFallback
-        actionLabel="Back to Job Comparison"
-        description="Your City Fit preference profile requires at least two selected job opportunities."
+        actionLabel={t(`cityFit.back.${mode}`)}
+        description={t('questionnaire.access.description')}
         onAction={() => navigate('/jobs')}
-        title="Select at least two jobs first"
+        title={t('questionnaire.access.title')}
       />
     )
   }
@@ -143,13 +150,16 @@ export function CityTypeResultPage() {
   if (completedQuestionCount < questions.length) {
     return (
       <CityTypeFallback
-        actionLabel="Back to Questionnaire"
-        description={`You have completed ${completedQuestionCount} of ${questions.length} questions. Finish the questionnaire before viewing a preference profile.`}
+        actionLabel={t('fallback.backQuestionnaire')}
+        description={t('fallback.completedQuestions', {
+          completed: completedQuestionCount,
+          total: questions.length,
+        })}
         onAction={() => {
           setCurrentQuestionIndex(Math.max(firstIncompleteQuestionIndex, 0))
           navigate('/questionnaire')
         }}
-        title="Complete all six questions first"
+        title={t('fallback.completeQuestions.title')}
       />
     )
   }
@@ -157,13 +167,13 @@ export function CityTypeResultPage() {
   if (riskElement === null || riskTreatment === null) {
     return (
       <CityTypeFallback
-        actionLabel="Back to Question 4"
-        description="Complete the Question 4 risk follow-up before viewing a preference profile."
+        actionLabel={t('fallback.backQuestion4')}
+        description={t('fallback.risk.description')}
         onAction={() => {
           setCurrentQuestionIndex(3)
           navigate('/questionnaire')
         }}
-        title="Complete your risk preference"
+        title={t('fallback.risk.title')}
       />
     )
   }
@@ -171,13 +181,13 @@ export function CityTypeResultPage() {
   if (!hasFourPriorities || !hasAvailableRawScores) {
     return (
       <CityTypeFallback
-        actionLabel="Back to Priority Confirmation"
-        description="Confirm exactly four priorities before viewing your City Fit preference profile."
+        actionLabel={t('fallback.backPriorities')}
+        description={t('fallback.priorities.description')}
         onAction={() => {
           setPriorityStep(1)
           navigate('/priorities')
         }}
-        title="Confirm your priorities first"
+        title={t('fallback.priorities.title')}
       />
     )
   }
@@ -185,13 +195,13 @@ export function CityTypeResultPage() {
   if (!hasCompletedConstraints) {
     return (
       <CityTypeFallback
-        actionLabel="Back to Personal Constraints"
-        description="Complete all three practical limits before viewing your City Fit preference profile."
+        actionLabel={t('fallback.backConstraints')}
+        description={t('fallback.constraints.description')}
         onAction={() => {
           setPriorityStep(2)
           navigate('/priorities')
         }}
-        title="Set your practical limits first"
+        title={t('fallback.constraints.title')}
       />
     )
   }
@@ -206,36 +216,44 @@ export function CityTypeResultPage() {
   return (
     <section aria-labelledby="city-type-title">
       <p className="text-sm font-medium text-muted-foreground">
-        Your City Fit preference profile
+        {t('cityType.profile')}
       </p>
       <h1
         className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
         id="city-type-title"
       >
-        {cityTypeResult.name}
+        {t(
+          `cityType.${cityTypeResult.cityTypeId}.name`,
+          undefined,
+          cityTypeResult.name,
+        )}
       </h1>
       <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-        {cityTypeResult.description}
+        {t(
+          `cityType.${cityTypeResult.cityTypeId}.description`,
+          undefined,
+          cityTypeResult.description,
+        )}
       </p>
 
       <p className="mt-8 rounded-lg border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">
-        This is a preference profile—not a diagnosis, personality test,
-        destiny, or final recommendation. It will guide the next city
-        comparison.
+        {t('cityType.disclaimer')}
       </p>
 
       <section aria-labelledby="strongest-elements-title" className="mt-10">
         <h2 className="font-semibold" id="strongest-elements-title">
-          Your two strongest Elements
+          {t('cityType.strongest')}
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {topElementDefinitions.map(
             (element) =>
               element && (
                 <div className="rounded-lg border bg-card p-4" key={element.id}>
-                  <p className="font-semibold">{element.displayName}</p>
+                  <p className="font-semibold">
+                    {getElementCopy(element, t).displayName}
+                  </p>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                    {element.description}
+                    {getElementCopy(element, t).description}
                   </p>
                 </div>
               ),
@@ -246,10 +264,10 @@ export function CityTypeResultPage() {
       <section aria-labelledby="score-breakdown-title" className="mt-10">
         <div>
           <h2 className="font-semibold" id="score-breakdown-title">
-            Final Element scores
+            {t('cityType.scores')}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Questionnaire totals with the +2 confirmed-priority bonuses.
+            {t('cityType.scoreDescription')}
           </p>
         </div>
         <div className="mt-5 space-y-5 rounded-lg border bg-card p-5">
@@ -267,12 +285,11 @@ export function CityTypeResultPage() {
       </section>
 
       <p className="mt-8 text-sm leading-6 text-muted-foreground">
-        This profile will guide how City Fit compares your options in the next
-        step.
+        {t('cityType.nextDescription')}
       </p>
 
       <nav
-        aria-label="City Type navigation"
+        aria-label={t('cityType.eyebrow')}
         className="mt-10 flex items-center justify-between gap-4 border-t pt-6"
       >
         <button
@@ -284,14 +301,14 @@ export function CityTypeResultPage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back
+          {t('common.back')}
         </button>
         <button
           className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => navigate('/matching')}
           type="button"
         >
-          Match My Cities
+          {t('cityType.match')}
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
       </nav>

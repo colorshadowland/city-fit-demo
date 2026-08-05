@@ -1,8 +1,9 @@
 import { CheckCircle2 } from 'lucide-react'
-import { priorityElements } from '@/data/elements'
 import { cn } from '@/lib/utils'
 import type { CityFitElement } from '@/types/questionnaire'
 import type { TrialItineraryItem } from '@/types/trial'
+import { getPriorityLabel } from '@/lib/trialDay'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type TrialTimelineProps = {
   confirmedPriorities: CityFitElement[]
@@ -10,20 +11,15 @@ type TrialTimelineProps = {
   topElements: CityFitElement[]
 }
 
-function getPriorityLabel(priority: CityFitElement) {
-  return (
-    priorityElements.find((element) => element.id === priority)?.displayName ??
-    priority
-  )
-}
-
 export function TrialTimeline({
   confirmedPriorities,
   items,
   topElements,
 }: TrialTimelineProps) {
+  const { t } = useTranslation()
+
   return (
-    <ol aria-label="Trial Day timeline" className="relative space-y-6">
+    <ol aria-label={t('trial.timelineAria')} className="relative space-y-6">
       {items.map((item, index) => (
         <li className="relative grid gap-3 pl-10 sm:grid-cols-[5rem_1fr] sm:pl-0" key={item.id}>
           {index < items.length - 1 && (
@@ -49,7 +45,7 @@ export function TrialTimeline({
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {item.description}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2" aria-label="Relevant priorities">
+            <div className="mt-4 flex flex-wrap gap-2" aria-label={t('trial.relevantPriorities')}>
               {item.priorityTags.map((priority) => {
                 const isConfirmed = confirmedPriorities.includes(priority)
                 const isTopElement = topElements.includes(priority)
@@ -67,9 +63,11 @@ export function TrialTimeline({
                     {isConfirmed && (
                       <CheckCircle2 aria-hidden="true" className="size-3" />
                     )}
-                    {getPriorityLabel(priority)}
+                    {getPriorityLabel(priority, t)}
                     {isTopElement && (
-                      <span className="text-muted-foreground">· strongest</span>
+                      <span className="text-muted-foreground">
+                        {t('trial.strongestInline')}
+                      </span>
                     )}
                   </span>
                 )

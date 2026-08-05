@@ -1,6 +1,8 @@
 import { CalendarDays, Clock3, Users } from 'lucide-react'
 import { formatDemoDate } from '@/lib/formatters'
 import type { TrialDayDefinition } from '@/types/trial'
+import { getTrialCopy, getTrialPartnerLabel } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type TrialSummaryProps = {
   cityName: string
@@ -11,6 +13,9 @@ export function TrialSummary({
   cityName,
   trialDefinition,
 }: TrialSummaryProps) {
+  const { language, t } = useTranslation()
+  const trialCopy = getTrialCopy(trialDefinition, t)
+
   return (
     <section
       aria-labelledby="trial-summary-title"
@@ -19,17 +24,17 @@ export function TrialSummary({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-muted-foreground">
-            {cityName} decision-support preview
+            {t('trial.preview', { city: cityName })}
           </p>
           <h2 className="mt-2 text-2xl font-semibold" id="trial-summary-title">
-            {trialDefinition.title}
+            {trialCopy.title}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-            {trialDefinition.subtitle}
+            {trialCopy.subtitle}
           </p>
         </div>
         <span className="rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-          Demo data
+          {t('common.demoData')}
         </span>
       </div>
 
@@ -37,16 +42,20 @@ export function TrialSummary({
         <div className="flex gap-3 rounded-lg bg-muted/50 p-4">
           <Clock3 aria-hidden="true" className="size-5 text-muted-foreground" />
           <div>
-            <dt className="text-xs text-muted-foreground">Duration</dt>
+            <dt className="text-xs text-muted-foreground">
+              {t('trial.duration')}
+            </dt>
             <dd className="mt-1 font-medium">{trialDefinition.duration}</dd>
           </div>
         </div>
         <div className="flex gap-3 rounded-lg bg-muted/50 p-4">
           <Users aria-hidden="true" className="size-5 text-muted-foreground" />
           <div>
-            <dt className="text-xs text-muted-foreground">Demo capacity</dt>
+            <dt className="text-xs text-muted-foreground">
+              {t('trial.capacity')}
+            </dt>
             <dd className="mt-1 font-medium">
-              {trialDefinition.capacity} people
+              {t('trial.capacityValue', { count: trialDefinition.capacity })}
             </dd>
           </div>
         </div>
@@ -56,28 +65,28 @@ export function TrialSummary({
         <div>
           <h3 className="flex items-center gap-2 text-sm font-semibold">
             <CalendarDays aria-hidden="true" className="size-4" />
-            Available demo dates
+            {t('trial.availableDates')}
           </h3>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             {trialDefinition.dates.map((date) => (
               <li key={date}>
-                <time dateTime={date}>{formatDemoDate(date)}</time>
+                <time dateTime={date}>{formatDemoDate(date, language)}</time>
               </li>
             ))}
           </ul>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            Dates are informational only. Date selection is not available yet.
+            {t('trial.datesNote')}
           </p>
         </div>
         <div>
-          <h3 className="text-sm font-semibold">Fictional partner types</h3>
+          <h3 className="text-sm font-semibold">{t('trial.partners')}</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {trialDefinition.partnerTypes.map((partnerType) => (
               <li
                 className="rounded-full border px-2.5 py-1 text-xs text-muted-foreground"
                 key={partnerType}
               >
-                {partnerType}
+                {getTrialPartnerLabel(partnerType, t)}
               </li>
             ))}
           </ul>

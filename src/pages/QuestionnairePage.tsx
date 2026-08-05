@@ -4,12 +4,14 @@ import { PageHero } from '@/components/PageHero'
 import { QuestionCard } from '@/components/QuestionCard'
 import { QuestionnaireProgress } from '@/components/QuestionnaireProgress'
 import { RiskTreatmentSelector } from '@/components/RiskTreatmentSelector'
-import { jobs } from '@/data/jobs'
 import { questions } from '@/data/questions'
 import { useJobSelectionStore } from '@/hooks/useJobSelectionStore'
 import { usePriorityStore } from '@/hooks/usePriorityStore'
 import { useQuestionnaireStore } from '@/hooks/useQuestionnaireStore'
 import { cn } from '@/lib/utils'
+import { useOpportunities } from '@/hooks/useOpportunities'
+import { getQuestionCopy } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 const minimumJobSelection = 2
 
@@ -29,18 +31,21 @@ export function QuestionnairePage() {
     (state) => state.setRiskTreatment,
   )
   const setPriorityStep = usePriorityStore((state) => state.setPriorityStep)
+  const { opportunities, userType } = useOpportunities()
+  const { t } = useTranslation()
 
-  const selectedJobCount = jobs.filter((job) =>
+  const selectedJobCount = opportunities.filter((job) =>
     selectedJobIds.includes(job.id),
   ).length
+  const mode = userType === 'internal' ? 'internal' : 'external'
 
   if (selectedJobCount < minimumJobSelection) {
     return (
       <section aria-labelledby="questionnaire-access-title">
         <PageHero
-          description="The questionnaire requires at least two selected job opportunities. Return to Job Comparison to complete your selection before continuing."
-          eyebrow="Questionnaire"
-          title="Select at least two jobs first"
+          description={t('questionnaire.access.description')}
+          eyebrow={t('nav.questionnaire.title')}
+          title={t('questionnaire.access.title')}
           titleId="questionnaire-access-title"
         />
         <Link
@@ -48,13 +53,14 @@ export function QuestionnairePage() {
           to="/jobs"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back to Job Comparison
+          {t(`cityFit.back.${mode}`)}
         </Link>
       </section>
     )
   }
 
   const currentQuestion = questions[currentQuestionIndex]
+  const localizedQuestion = getQuestionCopy(currentQuestion, t)
   const currentAnswer = answers[currentQuestion.id]
   const isRiskQuestion = currentQuestion.id === 'q4'
   const isLastQuestion = currentQuestionIndex === questions.length - 1
@@ -83,14 +89,14 @@ export function QuestionnairePage() {
   }
 
   return (
-    <section aria-label="City Fit Questionnaire">
+    <section aria-label={t('questionnaire.label')}>
       <QuestionnaireProgress
         currentQuestion={currentQuestionIndex + 1}
         totalQuestions={questions.length}
       />
       <QuestionCard
         onSelect={(option) => answerQuestion(currentQuestion.id, option)}
-        question={currentQuestion}
+        question={localizedQuestion}
         selectedOptionId={currentAnswer?.optionId}
       />
 
@@ -102,7 +108,7 @@ export function QuestionnairePage() {
       )}
 
       <nav
-        aria-label="Question navigation"
+        aria-label={t('questionnaire.label')}
         className="mt-10 flex items-center justify-between gap-4 border-t pt-6"
       >
         <button
@@ -111,7 +117,7 @@ export function QuestionnairePage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back
+          {t('common.back')}
         </button>
         <button
           className={cn(
@@ -124,7 +130,7 @@ export function QuestionnairePage() {
           onClick={handleNext}
           type="button"
         >
-          {isLastQuestion ? 'Calculate My Priorities' : 'Next'}
+          {isLastQuestion ? t('questionnaire.calculate') : t('common.next')}
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
       </nav>

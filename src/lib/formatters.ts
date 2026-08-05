@@ -1,24 +1,30 @@
-const yenFormatter = new Intl.NumberFormat('en-JP', {
-  style: 'currency',
-  currency: 'JPY',
-  maximumFractionDigits: 0,
-})
+import type { Language } from '@/types/app'
 
-const demoDateFormatter = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
-
-export function formatAnnualSalary(amount: number) {
-  return yenFormatter.format(amount)
+function getYenFormatter(language: Language) {
+  return new Intl.NumberFormat(language === 'ja' ? 'ja-JP' : 'en-JP', {
+    style: 'currency',
+    currency: 'JPY',
+    maximumFractionDigits: 0,
+  })
 }
 
-export function formatMonthlyRent(amount: number) {
-  return yenFormatter.format(amount)
+function getDemoDateFormatter(language: Language) {
+  return new Intl.DateTimeFormat(language === 'ja' ? 'ja-JP' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
 }
 
-export function formatDemoDate(date: string) {
-  return demoDateFormatter.format(new Date(`${date}T00:00:00Z`))
+export function formatAnnualSalary(amount: number, language: Language = 'en') {
+  return getYenFormatter(language).format(amount)
+}
+
+export function formatMonthlyRent(amount: number, language: Language = 'en') {
+  return getYenFormatter(language).format(amount)
+}
+
+export function formatDemoDate(date: string, language: Language = 'en') {
+  return getDemoDateFormatter(language).format(new Date(`${date}T00:00:00Z`))
 }

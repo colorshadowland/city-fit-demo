@@ -8,6 +8,7 @@ import { useQuestionnaireStore } from '@/hooks/useQuestionnaireStore'
 import { generateHiddenRisks } from '@/lib/hiddenRisks'
 import { hasValidResults } from '@/lib/resultValidation'
 import type { HiddenRiskUserState } from '@/types/matching'
+import { useTranslation } from '@/i18n/useTranslation'
 
 export function ResultsPage() {
   const navigate = useNavigate()
@@ -42,6 +43,7 @@ export function ResultsPage() {
     (state) => state.travelPreference,
   )
   const setPriorityStep = usePriorityStore((state) => state.setPriorityStep)
+  const { t } = useTranslation()
   const hiddenRiskUserState: HiddenRiskUserState | null =
     riskElement !== null &&
     riskTreatment !== null &&
@@ -67,9 +69,9 @@ export function ResultsPage() {
     return (
       <section aria-labelledby="results-access-title">
         <PageHero
-          description="Complete City Type and run matching before viewing your three destination scenarios."
-          eyebrow="Results"
-          title="Your matching results are not ready"
+          description={t('results.notReady.description')}
+          eyebrow={t('results.eyebrow')}
+          title={t('results.notReady.title')}
           titleId="results-access-title"
         />
         <button
@@ -78,7 +80,7 @@ export function ResultsPage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back to City Type
+          {t('matching.backCityType')}
         </button>
       </section>
     )
@@ -88,24 +90,24 @@ export function ResultsPage() {
     <section aria-labelledby="results-title">
       <div className="flex flex-col gap-5 border-b pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-muted-foreground">Results</p>
+          <p className="text-sm font-medium text-muted-foreground">
+            {t('results.eyebrow')}
+          </p>
           <h1
             className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
             id="results-title"
           >
-            Your Top 3 City Fit Scenarios
+            {t('results.title')}
           </h1>
           <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
-            These results compare your selected job opportunities with
-            practical living scenarios in Fukuoka, Hiroshima, and Nagasaki.
+            {t('results.description')}
           </p>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            The highest score is a starting point. Review the trade-offs and
-            choose the option that feels right for you.
+            {t('results.guidance')}
           </p>
         </div>
         <span className="w-fit shrink-0 rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-          Local deterministic demo data
+          {t('common.localDeterministicDemoData')}
         </span>
       </div>
 
@@ -119,6 +121,7 @@ export function ResultsPage() {
               hiddenRisks={generateHiddenRisks(
                 result,
                 hiddenRiskUserState,
+                t,
               )}
               key={result.destinationCityId}
               onShowBack={() => showResultCardBack(resultId)}
@@ -134,7 +137,7 @@ export function ResultsPage() {
       </div>
 
       <nav
-        aria-label="Results navigation"
+        aria-label={t('results.eyebrow')}
         className="mt-10 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <button
@@ -143,7 +146,7 @@ export function ResultsPage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back to City Type
+          {t('matching.backCityType')}
         </button>
         <button
           className="inline-flex h-10 items-center justify-center gap-2 rounded-md border bg-background px-4 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -154,7 +157,7 @@ export function ResultsPage() {
           type="button"
         >
           <SlidersHorizontal aria-hidden="true" className="size-4" />
-          Adjust Priorities
+          {t('results.adjust')}
         </button>
       </nav>
     </section>

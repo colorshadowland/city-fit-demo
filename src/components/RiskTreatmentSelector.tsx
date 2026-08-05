@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
-import { riskTreatmentOptions, riskTreatmentPrompt } from '@/data/questions'
+import { riskTreatmentOptions } from '@/data/questions'
+import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
 import type { RiskTreatment } from '@/types/questionnaire'
 
@@ -12,9 +13,13 @@ export function RiskTreatmentSelector({
   value,
   onChange,
 }: RiskTreatmentSelectorProps) {
+  const { t } = useTranslation()
+
   return (
     <fieldset className="mt-8 border-t pt-8">
-      <legend className="text-lg font-semibold">{riskTreatmentPrompt}</legend>
+      <legend className="text-lg font-semibold">
+        {t('questionnaire.risk.prompt')}
+      </legend>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {riskTreatmentOptions.map((option) => {
           const isSelected = value === option.value
@@ -36,7 +41,9 @@ export function RiskTreatmentSelector({
                 value={option.value}
               />
               <span className="flex items-center justify-between gap-3">
-                <span className="font-semibold">{option.label}</span>
+                <span className="font-semibold">
+                  {t(`questionnaire.risk.${option.value}.label`)}
+                </span>
                 {isSelected && (
                   <span className="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground">
                     <Check aria-hidden="true" className="size-3.5" />
@@ -44,7 +51,7 @@ export function RiskTreatmentSelector({
                 )}
               </span>
               <span className="mt-2 block text-sm leading-6 text-muted-foreground">
-                {option.description}
+                {t(`questionnaire.risk.${option.value}.description`)}
               </span>
             </label>
           )

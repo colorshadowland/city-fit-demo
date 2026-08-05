@@ -1,6 +1,7 @@
 import { CalendarDays, CheckCircle2 } from 'lucide-react'
 import { formatDemoDate } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type DateOptionProps = {
   date: string
@@ -15,6 +16,8 @@ export function DateOption({
   selected,
   onSelect,
 }: DateOptionProps) {
+  const { language } = useTranslation()
+
   return (
     <label
       className={cn(
@@ -37,7 +40,7 @@ export function DateOption({
           className="size-5 text-muted-foreground"
         />
         <time className="font-medium" dateTime={date}>
-          {formatDemoDate(date)}
+          {formatDemoDate(date, language)}
         </time>
       </span>
       {selected ? (

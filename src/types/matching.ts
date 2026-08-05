@@ -17,16 +17,8 @@ export type HiddenRiskReasonType =
   | 'constraint'
   | 'priority'
   | 'trade_off'
-export type HiddenRiskTreatmentLabel =
-  | 'Priority warning'
-  | 'Outside your preferred limit'
-  | 'Trade-off'
-  | 'Within limit'
-export type ProviderType =
-  | 'Recruitment platform'
-  | 'Housing and transit data'
-  | 'Local government data'
-  | 'City Fit demo model'
+export type HiddenRiskTreatmentLabel = string
+export type ProviderType = string
 
 export type DestinationCity = {
   id: DestinationCityId

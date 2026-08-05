@@ -12,28 +12,35 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import type { CityMatchResult } from '@/types/matching'
+import { getCityName } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type SourceDialogProps = {
   result: CityMatchResult
 }
 
 export function SourceDialog({ result }: SourceDialogProps) {
-  const sources = buildEvidenceSources(result)
+  const { language, t } = useTranslation()
+  const sources = buildEvidenceSources(result, t, language)
+  const cityName = getCityName(
+    result.destinationCityId,
+    result.destinationCityName,
+    t,
+  )
 
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button className="w-full" size="sm" type="button" variant="outline">
           <Database aria-hidden="true" />
-          Review demo sources
+          {t('source.review')}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>{result.destinationCityName} evidence</DialogTitle>
+          <DialogTitle>{t('source.title', { city: cityName })}</DialogTitle>
           <DialogDescription>
-            Values used for this local deterministic result. These are
-            fictional demo inputs, not verified real-world statistics.
+            {t('source.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -43,22 +50,26 @@ export function SourceDialog({ result }: SourceDialogProps) {
               <div className="flex items-start justify-between gap-3">
                 <h3 className="text-sm font-semibold">{source.factor}</h3>
                 <span className="shrink-0 rounded-full bg-muted px-2 py-1 text-xs text-muted-foreground">
-                  Demo data
+                  {t('common.demoData')}
                 </span>
               </div>
               <dl className="mt-3 space-y-2 text-sm">
                 <div>
                   <dt className="text-xs text-muted-foreground">
-                    Provider type
+                    {t('risks.providerType')}
                   </dt>
                   <dd>{source.providerType}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-foreground">Value used</dt>
+                  <dt className="text-xs text-muted-foreground">
+                    {t('source.valueUsed')}
+                  </dt>
                   <dd className="leading-6">{source.valueUsed}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-muted-foreground">Updated</dt>
+                  <dt className="text-xs text-muted-foreground">
+                    {t('risks.updated')}
+                  </dt>
                   <dd>{source.updatedAt}</dd>
                 </div>
               </dl>
@@ -69,7 +80,7 @@ export function SourceDialog({ result }: SourceDialogProps) {
         <DialogFooter>
           <DialogClose asChild>
             <Button type="button" variant="outline">
-              Close sources
+              {t('source.close')}
             </Button>
           </DialogClose>
         </DialogFooter>

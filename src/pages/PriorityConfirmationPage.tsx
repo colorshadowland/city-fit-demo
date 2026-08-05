@@ -5,7 +5,6 @@ import { PageHero } from '@/components/PageHero'
 import { PersonalConstraintsStep } from '@/components/PersonalConstraintsStep'
 import { PriorityCard } from '@/components/PriorityCard'
 import { priorityElements } from '@/data/elements'
-import { jobs } from '@/data/jobs'
 import { questions } from '@/data/questions'
 import { useJobSelectionStore } from '@/hooks/useJobSelectionStore'
 import { usePriorityStore } from '@/hooks/usePriorityStore'
@@ -16,6 +15,8 @@ import {
 } from '@/lib/elementScoring'
 import { cn } from '@/lib/utils'
 import type { CityFitElement } from '@/types/questionnaire'
+import { useOpportunities } from '@/hooks/useOpportunities'
+import { useTranslation } from '@/i18n/useTranslation'
 
 const requiredPriorityCount = 4
 
@@ -32,11 +33,13 @@ function PriorityFallback({
   actionLabel,
   onAction,
 }: PriorityFallbackProps) {
+  const { t } = useTranslation()
+
   return (
     <section aria-labelledby="priority-access-title">
       <PageHero
         description={description}
-        eyebrow="Priority Confirmation"
+        eyebrow={t('nav.priorities.title')}
         title={title}
         titleId="priority-access-title"
       />
@@ -74,8 +77,11 @@ export function PriorityConfirmationPage() {
   const togglePriority = usePriorityStore((state) => state.togglePriority)
   const priorityStep = usePriorityStore((state) => state.priorityStep)
   const setPriorityStep = usePriorityStore((state) => state.setPriorityStep)
+  const { opportunities, userType } = useOpportunities()
+  const { t } = useTranslation()
+  const mode = userType === 'internal' ? 'internal' : 'external'
 
-  const selectedJobCount = jobs.filter((job) =>
+  const selectedJobCount = opportunities.filter((job) =>
     selectedJobIds.includes(job.id),
   ).length
   const completedQuestionCount = questions.filter((question) => {
@@ -116,10 +122,10 @@ export function PriorityConfirmationPage() {
   if (selectedJobCount < 2) {
     return (
       <PriorityFallback
-        actionLabel="Back to Job Comparison"
-        description="Priority Confirmation requires at least two selected job opportunities."
+        actionLabel={t(`cityFit.back.${mode}`)}
+        description={t('questionnaire.access.description')}
         onAction={() => navigate('/jobs')}
-        title="Select at least two jobs first"
+        title={t('questionnaire.access.title')}
       />
     )
   }
@@ -127,13 +133,16 @@ export function PriorityConfirmationPage() {
   if (completedQuestionCount < questions.length) {
     return (
       <PriorityFallback
-        actionLabel="Back to Questionnaire"
-        description={`You have completed ${completedQuestionCount} of ${questions.length} questions. Finish the questionnaire before confirming priorities.`}
+        actionLabel={t('fallback.backQuestionnaire')}
+        description={t('fallback.completedQuestions', {
+          completed: completedQuestionCount,
+          total: questions.length,
+        })}
         onAction={() => {
           setCurrentQuestionIndex(Math.max(firstIncompleteQuestionIndex, 0))
           navigate('/questionnaire')
         }}
-        title="Complete all six questions first"
+        title={t('fallback.completeQuestions.title')}
       />
     )
   }
@@ -141,13 +150,13 @@ export function PriorityConfirmationPage() {
   if (riskElement === null || riskTreatment === null) {
     return (
       <PriorityFallback
-        actionLabel="Back to Question 4"
-        description="Complete the Question 4 risk follow-up before confirming priorities."
+        actionLabel={t('fallback.backQuestion4')}
+        description={t('fallback.risk.description')}
         onAction={() => {
           setCurrentQuestionIndex(3)
           navigate('/questionnaire')
         }}
-        title="Choose how City Fit should handle your risk"
+        title={t('fallback.risk.title')}
       />
     )
   }
@@ -182,24 +191,27 @@ export function PriorityConfirmationPage() {
   return (
     <section aria-labelledby="priority-confirmation-title">
       <PageHero
-        description="Your questionnaire results preselect four priorities. Adjust the selection if needed, then confirm exactly four."
-        eyebrow="Priority Confirmation · Step 1 of 2"
-        title="Confirm what matters most"
+        description={t('priority.description')}
+        eyebrow={t('priority.eyebrow')}
+        title={t('priority.title')}
         titleId="priority-confirmation-title"
       />
 
       <div className="mt-8 flex items-end justify-between gap-4">
         <div>
-          <h2 className="font-semibold">Your City Fit Elements</h2>
+          <h2 className="font-semibold">{t('priority.elements')}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Raw questionnaire scores only. Priority bonuses are applied later.
+            {t('priority.rawScores')}
           </p>
         </div>
         <p
           aria-live="polite"
           className="shrink-0 text-sm font-medium text-muted-foreground"
         >
-          {activePriorities.length} of {requiredPriorityCount} selected
+          {t('priority.selectedCount', {
+            selected: activePriorities.length,
+            required: requiredPriorityCount,
+          })}
         </p>
       </div>
 
@@ -223,7 +235,7 @@ export function PriorityConfirmationPage() {
       </div>
 
       <nav
-        aria-label="Priority confirmation navigation"
+        aria-label={t('nav.priorities.title')}
         className="mt-10 flex items-center justify-between gap-4 border-t pt-6"
       >
         <button
@@ -232,7 +244,7 @@ export function PriorityConfirmationPage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back
+          {t('common.back')}
         </button>
         <button
           className={cn(
@@ -245,7 +257,7 @@ export function PriorityConfirmationPage() {
           onClick={handleContinueToConstraints}
           type="button"
         >
-          Continue to Practical Limits
+          {t('priority.continue')}
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
       </nav>

@@ -3,8 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { PageHero } from '@/components/PageHero'
-import { destinationCities, destinationDataNotice } from '@/data/destinationCities'
-import { jobs } from '@/data/jobs'
+import { destinationCities } from '@/data/destinationCities'
 import { questions } from '@/data/questions'
 import { useCityTypeStore } from '@/hooks/useCityTypeStore'
 import { useJobSelectionStore } from '@/hooks/useJobSelectionStore'
@@ -13,12 +12,14 @@ import { usePriorityStore } from '@/hooks/usePriorityStore'
 import { useQuestionnaireStore } from '@/hooks/useQuestionnaireStore'
 import { rankDestinationCities } from '@/lib/matching'
 import type { MatchingInput } from '@/types/matching'
+import { useOpportunities } from '@/hooks/useOpportunities'
+import { useTranslation } from '@/i18n/useTranslation'
 
-const matchingMessages = [
-  'Reading your priorities',
-  'Comparing selected jobs and salary contexts',
-  'Checking practical limits and trade-offs',
-  'Building your Top 3',
+const matchingMessageKeys = [
+  'matching.message.1',
+  'matching.message.2',
+  'matching.message.3',
+  'matching.message.4',
 ] as const
 
 type MatchingFallbackProps = {
@@ -34,11 +35,13 @@ function MatchingFallback({
   actionLabel,
   onAction,
 }: MatchingFallbackProps) {
+  const { t } = useTranslation()
+
   return (
     <section aria-labelledby="matching-access-title">
       <PageHero
         description={description}
-        eyebrow="Matching"
+        eyebrow={t('matching.eyebrow')}
         title={title}
         titleId="matching-access-title"
       />
@@ -97,10 +100,13 @@ export function MatchingPage() {
   const completeMatching = useMatchingStore(
     (state) => state.completeMatching,
   )
+  const { opportunities, userType } = useOpportunities()
+  const { t } = useTranslation()
+  const mode = userType === 'internal' ? 'internal' : 'external'
 
   const selectedJobs = useMemo(
-    () => jobs.filter((job) => selectedJobIds.includes(job.id)),
-    [selectedJobIds],
+    () => opportunities.filter((job) => selectedJobIds.includes(job.id)),
+    [opportunities, selectedJobIds],
   )
   const completedQuestionCount = questions.filter((question) => {
     const answer = answers[question.id]
@@ -186,7 +192,7 @@ export function MatchingPage() {
       try {
         const calculation = rankDestinationCities(matchingInput)
 
-        matchingMessages.slice(1).forEach((_, index) => {
+        matchingMessageKeys.slice(1).forEach((_, index) => {
           window.setTimeout(() => {
             if (isActiveRef.current) setMessageIndex(index + 1)
           }, (index + 1) * 500)
@@ -201,12 +207,9 @@ export function MatchingPage() {
           )
           navigate('/results', { replace: true })
         }, 2000)
-      } catch (error) {
+      } catch {
         resetMatching()
-        const errorMessage =
-          error instanceof Error
-            ? error.message
-            : 'The local matching calculation could not be completed.'
+        const errorMessage = t('matching.error.description')
 
         window.setTimeout(() => {
           if (isActiveRef.current) setMatchingError(errorMessage)
@@ -223,15 +226,16 @@ export function MatchingPage() {
     navigate,
     resetMatching,
     startMatching,
+    t,
   ])
 
   if (selectedJobs.length < 2) {
     return (
       <MatchingFallback
-        actionLabel="Back to Job Comparison"
-        description="Matching requires at least two selected job opportunities."
+        actionLabel={t(`cityFit.back.${mode}`)}
+        description={t('questionnaire.access.description')}
         onAction={() => navigate('/jobs')}
-        title="Select at least two jobs first"
+        title={t('questionnaire.access.title')}
       />
     )
   }
@@ -239,13 +243,16 @@ export function MatchingPage() {
   if (completedQuestionCount < questions.length) {
     return (
       <MatchingFallback
-        actionLabel="Back to Questionnaire"
-        description={`You have completed ${completedQuestionCount} of ${questions.length} questions. Finish the questionnaire before matching.`}
+        actionLabel={t('fallback.backQuestionnaire')}
+        description={t('fallback.completedQuestions', {
+          completed: completedQuestionCount,
+          total: questions.length,
+        })}
         onAction={() => {
           setCurrentQuestionIndex(Math.max(firstIncompleteQuestionIndex, 0))
           navigate('/questionnaire')
         }}
-        title="Complete all six questions first"
+        title={t('fallback.completeQuestions.title')}
       />
     )
   }
@@ -253,13 +260,13 @@ export function MatchingPage() {
   if (riskElement === null || riskTreatment === null) {
     return (
       <MatchingFallback
-        actionLabel="Back to Question 4"
-        description="Complete the Question 4 risk follow-up before matching."
+        actionLabel={t('fallback.backQuestion4')}
+        description={t('fallback.risk.description')}
         onAction={() => {
           setCurrentQuestionIndex(3)
           navigate('/questionnaire')
         }}
-        title="Complete your risk preference"
+        title={t('fallback.risk.title')}
       />
     )
   }
@@ -267,13 +274,13 @@ export function MatchingPage() {
   if (!hasFourPriorities || !hasRawElementScores) {
     return (
       <MatchingFallback
-        actionLabel="Back to Priority Confirmation"
-        description="Confirm exactly four priorities before matching."
+        actionLabel={t('fallback.backPriorities')}
+        description={t('fallback.priorities.description')}
         onAction={() => {
           setPriorityStep(1)
           navigate('/priorities')
         }}
-        title="Confirm your priorities first"
+        title={t('fallback.priorities.title')}
       />
     )
   }
@@ -281,13 +288,13 @@ export function MatchingPage() {
   if (!hasCompletedConstraints) {
     return (
       <MatchingFallback
-        actionLabel="Back to Personal Constraints"
-        description="Complete all three practical limits before matching."
+        actionLabel={t('fallback.backConstraints')}
+        description={t('fallback.constraints.description')}
         onAction={() => {
           setPriorityStep(2)
           navigate('/priorities')
         }}
-        title="Set your practical limits first"
+        title={t('fallback.constraints.title')}
       />
     )
   }
@@ -295,10 +302,10 @@ export function MatchingPage() {
   if (!hasFinalElementScores || cityTypeId === null) {
     return (
       <MatchingFallback
-        actionLabel="Back to City Type"
-        description="View your City Fit preference profile before starting matching."
+        actionLabel={t('matching.backCityType')}
+        description={t('matching.cityType.description')}
         onAction={() => navigate('/city-type')}
-        title="Complete your City Type first"
+        title={t('matching.cityType.title')}
       />
     )
   }
@@ -306,27 +313,29 @@ export function MatchingPage() {
   if (matchingError) {
     return (
       <MatchingFallback
-        actionLabel="Back to City Type"
+        actionLabel={t('matching.backCityType')}
         description={matchingError}
         onAction={() => navigate('/city-type')}
-        title="Matching could not be completed"
+        title={t('matching.error.title')}
       />
     )
   }
 
-  const progress = ((messageIndex + 1) / matchingMessages.length) * 100
+  const progress = ((messageIndex + 1) / matchingMessageKeys.length) * 100
 
   return (
     <section
       aria-labelledby="matching-title"
       className="mx-auto max-w-xl py-10 text-center"
     >
-      <p className="text-sm font-medium text-muted-foreground">Matching</p>
+      <p className="text-sm font-medium text-muted-foreground">
+        {t('matching.eyebrow')}
+      </p>
       <h1
         className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
         id="matching-title"
       >
-        Finding your strongest city scenarios
+        {t('matching.title')}
       </h1>
       <div className="mt-10 min-h-16" aria-live="polite">
         <AnimatePresence mode="wait">
@@ -335,15 +344,15 @@ export function MatchingPage() {
             className="text-lg font-medium"
             exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
             initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-            key={matchingMessages[messageIndex]}
+            key={`${matchingMessageKeys[messageIndex]}-${t(matchingMessageKeys[messageIndex])}`}
             transition={{ duration: reduceMotion ? 0 : 0.15 }}
           >
-            {matchingMessages[messageIndex]}
+            {t(matchingMessageKeys[messageIndex])}
           </motion.p>
         </AnimatePresence>
       </div>
       <div
-        aria-label="Matching progress"
+        aria-label={t('matching.progress')}
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={progress}
@@ -360,7 +369,7 @@ export function MatchingPage() {
         />
       </div>
       <p className="mt-6 text-xs leading-5 text-muted-foreground">
-        {destinationDataNotice}
+        {t('data.destination.notice')}
       </p>
     </section>
   )

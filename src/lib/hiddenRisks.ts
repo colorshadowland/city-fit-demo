@@ -6,6 +6,8 @@ import type {
   ScenarioWarning,
 } from '@/types/matching'
 import type { CityFitElement } from '@/types/questionnaire'
+import { getElementCopy, getJobCopy } from '@/i18n/domain'
+import type { Translator } from '@/i18n/translations'
 
 type RiskCandidate = {
   risk: HiddenRisk
@@ -312,6 +314,7 @@ function createOtherTradeOff(
 export function generateHiddenRisks(
   result: CityMatchResult,
   userState: HiddenRiskUserState,
+  t?: Translator,
 ): HiddenRisk[] {
   const candidates: RiskCandidate[] = [
     {
@@ -439,5 +442,218 @@ export function generateHiddenRisks(
       seenElements.add(risk.element)
     })
 
-  return selectedRisks
+  if (!t) return selectedRisks
+
+  const scenario = result.bestScenario
+  const localizeLevel = (level: string) => t(`level.${level}`, undefined, level)
+  const localizeTreatment = (label: string) => {
+    const keyByLabel: Record<string, string> = {
+      'Priority warning': 'risks.label.priorityWarning',
+      'Outside your preferred limit': 'risks.label.outside',
+      'Trade-off': 'risks.label.tradeoff',
+      'Within limit': 'risks.label.within',
+    }
+
+    return t(keyByLabel[label] ?? '', undefined, label)
+  }
+  const localizePriorityRisk = (risk: HiddenRisk) => {
+    const score = scenario.scenarioElementScores[risk.element]
+    const elementDefinition = priorityElements.find(
+      (definition) => definition.id === risk.element,
+    )
+    const element = elementDefinition
+      ? getElementCopy(elementDefinition, t).displayName
+      : risk.element
+    const detailValues = {
+      score,
+      burden: scenario.rentBurdenPercent,
+      minutes: scenario.livingScenario.commuteMinutes,
+      role: getJobCopy(scenario.jobContext, t).roleTitle,
+      concern: localizeLevel(scenario.livingScenario.socialSafetyRisk),
+    }
+
+    return {
+      ...risk,
+      title: t('risks.priority.title', { element }),
+      description: t('risks.priority.description', {
+        detail: t(`risks.priority.${risk.element}`, detailValues),
+      }),
+    }
+  }
+  const localized = selectedRisks.map((risk): HiddenRisk => {
+    const treatmentLabel = localizeTreatment(risk.treatmentLabel)
+    const base = { ...risk, treatmentLabel }
+    const warn =
+      userState.riskTreatment === 'warn' ? t('risks.warnPrefix') : ''
+
+    if (risk.id === 'housing-threshold') {
+      const exceeds = scenario.rentBurdenPercent > userState.maxRentBurdenPercent
+      return {
+        ...base,
+        title: t(exceeds ? 'risks.rentAbove.title' : 'risks.housingMargin.title'),
+        description:
+          risk.reasonType === 'constraint'
+            ? t('risks.rentExceeds.description', {
+                burden: scenario.rentBurdenPercent,
+                limit: userState.maxRentBurdenPercent,
+              })
+            : t(
+                exceeds
+                  ? 'risks.rentAbove.description'
+                  : 'risks.rentWithin.description',
+                {
+                  warn,
+                  burden: scenario.rentBurdenPercent,
+                  limit: userState.maxRentBurdenPercent,
+                },
+              ),
+        value: t('common.rentBurden', {
+          value: scenario.rentBurdenPercent,
+        }),
+        preferredLimit: t('common.maximumPercent', {
+          value: userState.maxRentBurdenPercent,
+        }),
+      }
+    }
+
+    if (risk.id === 'mobility-threshold') {
+      const minutes = scenario.livingScenario.commuteMinutes
+      const exceeds = minutes > userState.maxCommuteMinutes
+      return {
+        ...base,
+        title: t(
+          exceeds ? 'risks.commuteAbove.title' : 'risks.commuteMargin.title',
+        ),
+        description:
+          risk.reasonType === 'constraint'
+            ? t('risks.commuteExceeds.description', {
+                minutes,
+                limit: userState.maxCommuteMinutes,
+              })
+            : t(
+                exceeds
+                  ? 'risks.commuteAbove.description'
+                  : 'risks.commuteWithin.description',
+                { warn, minutes, limit: userState.maxCommuteMinutes },
+              ),
+        value: t('common.minutesOneWay', { count: minutes }),
+        preferredLimit: t('common.maximumMinutes', {
+          count: userState.maxCommuteMinutes,
+        }),
+      }
+    }
+
+    if (risk.id === 'social-fit-threshold') {
+      const concern = scenario.livingScenario.socialSafetyRisk
+      const high = concern === 'high'
+      return {
+        ...base,
+        title: t(high ? 'risks.socialHigh.title' : 'risks.socialAdjust.title'),
+        description: t(
+          high ? 'risks.socialHigh.description' : 'risks.socialWithin.description',
+          {
+            warn,
+            concern: localizeLevel(concern),
+            score: scenario.scenarioElementScores.socialFit,
+          },
+        ),
+        value: t('risks.concernValue', { concern: localizeLevel(concern) }),
+      }
+    }
+
+    if (risk.id.startsWith('priority-')) return localizePriorityRisk(base)
+
+    if (risk.id === 'housing-near-limit') {
+      return {
+        ...base,
+        title: t('risks.rentNear.title'),
+        description: t('risks.rentNear.description', {
+          burden: scenario.rentBurdenPercent,
+          limit: userState.maxRentBurdenPercent,
+        }),
+        value: t('common.rentBurden', { value: scenario.rentBurdenPercent }),
+        preferredLimit: t('common.maximumPercent', {
+          value: userState.maxRentBurdenPercent,
+        }),
+      }
+    }
+
+    if (risk.id === 'mobility-near-limit') {
+      return {
+        ...base,
+        title: t('risks.commuteNear.title'),
+        description: t('risks.commuteNear.description', {
+          minutes: scenario.livingScenario.commuteMinutes,
+          limit: userState.maxCommuteMinutes,
+        }),
+        value: t('common.minutesOneWay', {
+          count: scenario.livingScenario.commuteMinutes,
+        }),
+        preferredLimit: t('common.maximumMinutes', {
+          count: userState.maxCommuteMinutes,
+        }),
+      }
+    }
+
+    if (risk.id === 'transportation-dependence') {
+      const dependence = localizeLevel(
+        scenario.livingScenario.transportationDependence,
+      )
+      return {
+        ...base,
+        title: t('risks.transport.title'),
+        description: t('risks.transport.description', {
+          dependence,
+          preference: t(
+            userState.travelPreference === 'public_transport_preferred'
+              ? 'risks.transport.publicPreference'
+              : 'risks.transport.otherPreference',
+          ),
+        }),
+        value: t('risks.carDependence', { dependence }),
+      }
+    }
+
+    if (risk.id === 'transportation-trade-off') {
+      const dependence = localizeLevel(
+        scenario.livingScenario.transportationDependence,
+      )
+      return {
+        ...base,
+        title: t('risks.transportTradeoff.title'),
+        description: t('risks.transportTradeoff.description', { dependence }),
+        value: t('risks.carDependence', { dependence }),
+      }
+    }
+
+    if (risk.id === 'social-fit-trade-off') {
+      const concern = localizeLevel(scenario.livingScenario.socialSafetyRisk)
+      return {
+        ...base,
+        title: t('risks.socialTradeoff.title'),
+        description: t('risks.socialTradeoff.description', {
+          concern,
+          score: scenario.scenarioElementScores.socialFit,
+        }),
+        value: t('risks.concernValue', { concern }),
+      }
+    }
+
+    const elementDefinition = priorityElements.find(
+      (definition) => definition.id === risk.element,
+    )
+    const element = elementDefinition
+      ? getElementCopy(elementDefinition, t).displayName
+      : risk.element
+    const score = scenario.scenarioElementScores[risk.element]
+
+    return {
+      ...base,
+      title: t('risks.other.title', { element }),
+      description: t('risks.other.description', { element, score }),
+      value: t('common.scoreOutOf100', { score }),
+    }
+  })
+
+  return localized
 }

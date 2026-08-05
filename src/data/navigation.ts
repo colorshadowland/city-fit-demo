@@ -1,58 +1,47 @@
 export type FlowStep = {
   path: string
-  title: string
-  description: string
+  titleKey: string
 }
 
 export const flowSteps = [
   {
     path: '/jobs',
-    title: 'Job Comparison',
-    description: 'This step will introduce job options for comparison.',
+    titleKey: 'nav.jobs.title',
   },
   {
     path: '/city-fit',
-    title: 'City Fit Entry',
-    description: 'This step will introduce the City Fit decision process.',
+    titleKey: 'nav.cityFit.title',
   },
   {
     path: '/questionnaire',
-    title: 'Questionnaire',
-    description: 'This step will collect your city preferences.',
+    titleKey: 'nav.questionnaire.title',
   },
   {
     path: '/priorities',
-    title: 'Priority Confirmation',
-    description: 'This step will confirm which city factors matter most.',
+    titleKey: 'nav.priorities.title',
   },
   {
     path: '/city-type',
-    title: 'City Type',
-    description: 'This step will present the city type that fits your priorities.',
+    titleKey: 'nav.cityType.title',
   },
   {
     path: '/matching',
-    title: 'Matching',
-    description: 'This step will prepare your city recommendations.',
+    titleKey: 'nav.matching.title',
   },
   {
     path: '/results',
-    title: 'Results',
-    description: 'This step will present your recommended cities.',
+    titleKey: 'nav.results.title',
   },
   {
     path: '/trial',
-    title: 'Trial Day',
-    description: 'This step will outline a sample day in your chosen city.',
+    titleKey: 'nav.trial.title',
   },
   {
     path: '/registration',
-    title: 'Registration',
-    description: 'This step will collect mock registration details.',
+    titleKey: 'nav.registration.title',
   },
   {
     path: '/confirmation',
-    title: 'Confirmation',
-    description: 'This step will confirm completion of the demo journey.',
+    titleKey: 'nav.confirmation.title',
   },
 ] satisfies FlowStep[]
