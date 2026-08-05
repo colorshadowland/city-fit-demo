@@ -9,6 +9,13 @@ import {
 import { formatFitReasons } from '@/lib/fitReasons'
 import { formatAnnualSalary, formatMonthlyRent } from '@/lib/formatters'
 import type { CityMatchResult } from '@/types/matching'
+import {
+  getCityName,
+  getEmploymentTypeLabel,
+  getJobCopy,
+  getScenarioCopy,
+} from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type CityResultCardFrontProps = {
   actionRef: RefObject<HTMLButtonElement | null>
@@ -16,7 +23,7 @@ type CityResultCardFrontProps = {
   onShowBack: () => void
 }
 
-function getWarningSummary(result: CityMatchResult) {
+function getWarningCount(result: CityMatchResult) {
   const warningCount = new Set(
     [
       ...result.bestScenario.warnings,
@@ -24,10 +31,7 @@ function getWarningSummary(result: CityMatchResult) {
     ].map((warning) => warning.code),
   ).size
 
-  if (warningCount === 0) return 'No major warnings identified'
-  if (warningCount === 1) return '1 trade-off to review'
-
-  return `${warningCount} points to consider`
+  return warningCount
 }
 
 export function CityResultCardFront({
@@ -37,7 +41,16 @@ export function CityResultCardFront({
 }: CityResultCardFrontProps) {
   const { bestScenario } = result
   const { jobContext, livingScenario } = bestScenario
-  const fitReasons = formatFitReasons(result)
+  const { language, t } = useTranslation()
+  const fitReasons = formatFitReasons(result, t)
+  const warningCount = getWarningCount(result)
+  const cityName = getCityName(
+    result.destinationCityId,
+    result.destinationCityName,
+    t,
+  )
+  const jobCopy = getJobCopy(jobContext, t)
+  const scenarioCopy = getScenarioCopy(livingScenario, t)
 
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-card p-6 shadow-[var(--shadow-2)]">
@@ -49,26 +62,28 @@ export function CityResultCardFront({
           <p className="text-4xl font-semibold tracking-[-0.05em] text-primary tabular-nums">
             {result.matchScore}%
           </p>
-          <p className="text-xs text-muted-foreground">match</p>
+          <p className="text-xs text-muted-foreground">{t('result.match')}</p>
         </div>
       </div>
 
       <div className="mt-6 border-b border-border/70 pb-6">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Modeled destination
+          {t('result.modeledDestination')}
         </p>
         <h2 className="mt-2 text-4xl font-semibold tracking-[-0.05em]">
-          {result.destinationCityName}
+          {cityName}
         </h2>
       </div>
 
-      <section className="mt-6" aria-label="Selected opportunity">
+      <section className="mt-6" aria-label={t('result.selectedOpportunity')}>
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Selected opportunity
+          {t('result.selectedOpportunity')}
         </p>
-        <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em]">{jobContext.roleTitle}</h3>
+        <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em]">
+          {jobCopy.roleTitle}
+        </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          {jobContext.companyName}
+          {jobCopy.companyName}
         </p>
         <dl className="mt-4 space-y-2 text-sm">
           <div className="flex items-start gap-2">
@@ -78,9 +93,13 @@ export function CityResultCardFront({
             />
             <div>
               <dt className="text-xs text-muted-foreground">
-                Original job location
+                {t(
+                  jobContext.jobId.startsWith('jp-')
+                    ? 'result.originalLocation.internal'
+                    : 'result.originalLocation.external',
+                )}
               </dt>
-              <dd>{jobContext.originalJobLocation}</dd>
+              <dd>{jobCopy.currentCity}</dd>
             </div>
           </div>
           <div className="flex items-start gap-2">
@@ -90,11 +109,11 @@ export function CityResultCardFront({
             />
             <div>
               <dt className="text-xs text-muted-foreground">
-                Salary and employment
+                {t('result.salaryEmployment')}
               </dt>
               <dd>
-                {formatAnnualSalary(jobContext.annualSalary)} ·{' '}
-                {jobContext.employmentType}
+                {formatAnnualSalary(jobContext.annualSalary, language)} ·{' '}
+                {getEmploymentTypeLabel(jobContext.employmentType, t)}
               </dd>
             </div>
           </div>
@@ -103,12 +122,12 @@ export function CityResultCardFront({
 
       <section
         className="mt-6 rounded-xl border border-border/65 bg-muted/45 p-5"
-        aria-label="Living scenario"
+        aria-label={t('result.livingScenario')}
       >
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Suggested living scenario
+          {t('result.livingScenario')}
         </p>
-        <h3 className="mt-2 font-semibold">{livingScenario.areaName}</h3>
+        <h3 className="mt-2 font-semibold">{scenarioCopy.areaName}</h3>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3 md:grid-cols-1">
           <div className="flex gap-2">
             <Clock3
@@ -116,8 +135,10 @@ export function CityResultCardFront({
               className="mt-0.5 size-4 shrink-0 text-muted-foreground"
             />
             <div>
-              <dt className="text-xs text-muted-foreground">One-way commute</dt>
-              <dd>{livingScenario.commuteMinutes} minutes</dd>
+              <dt className="text-xs text-muted-foreground">
+                {t('result.commute')}
+              </dt>
+              <dd>{t('common.minutes', { count: livingScenario.commuteMinutes })}</dd>
             </div>
           </div>
           <div className="flex gap-2">
@@ -126,22 +147,32 @@ export function CityResultCardFront({
               className="mt-0.5 size-4 shrink-0 text-muted-foreground"
             />
             <div>
-              <dt className="text-xs text-muted-foreground">Monthly rent</dt>
-              <dd>{formatMonthlyRent(livingScenario.monthlyRent)}</dd>
+              <dt className="text-xs text-muted-foreground">
+                {t('result.monthlyRent')}
+              </dt>
+              <dd>{formatMonthlyRent(livingScenario.monthlyRent, language)}</dd>
             </div>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Rent burden</dt>
-            <dd>{bestScenario.rentBurdenPercent}% estimated</dd>
+            <dt className="text-xs text-muted-foreground">
+              {t('result.rentBurden')}
+            </dt>
+            <dd>
+              {t('result.rentBurdenEstimated', {
+                value: bestScenario.rentBurdenPercent,
+              })}
+            </dd>
           </div>
         </dl>
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
-          {livingScenario.description}
+          {scenarioCopy.description}
         </p>
       </section>
 
-      <section className="mt-7" aria-label="Strongest fit reasons">
-        <h3 className="text-lg font-semibold tracking-[-0.02em]">Why it fits</h3>
+      <section className="mt-7" aria-label={t('result.whyFits')}>
+        <h3 className="text-lg font-semibold tracking-[-0.02em]">
+          {t('result.whyFits')}
+        </h3>
         <ol className="mt-3 space-y-4">
           {fitReasons.map((reason) => (
             <li className="flex gap-2 text-sm" key={reason.element}>
@@ -167,16 +198,23 @@ export function CityResultCardFront({
 
       <div className="mt-auto pt-6">
         <p className="border-t border-border/70 pt-5 text-sm font-medium text-muted-foreground">
-          {getWarningSummary(result)}
+          {t(
+            warningCount === 0
+              ? 'result.warning.none'
+              : warningCount === 1
+                ? 'result.warning.one'
+                : 'result.warning.many',
+            { count: warningCount },
+          )}
         </p>
         <button
-          aria-label={`See trade-offs for ${result.destinationCityName}`}
+          aria-label={t('result.tradeoffsAria', { city: cityName })}
           className="cf-secondary-action mt-4 w-full"
           onClick={onShowBack}
           ref={actionRef}
           type="button"
         >
-          See Trade-offs
+          {t('result.tradeoffs')}
         </button>
       </div>
     </div>

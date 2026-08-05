@@ -8,6 +8,7 @@ import { useQuestionnaireStore } from '@/hooks/useQuestionnaireStore'
 import { generateHiddenRisks } from '@/lib/hiddenRisks'
 import { hasValidResults } from '@/lib/resultValidation'
 import type { HiddenRiskUserState } from '@/types/matching'
+import { useTranslation } from '@/i18n/useTranslation'
 
 export function ResultsPage() {
   const navigate = useNavigate()
@@ -42,6 +43,7 @@ export function ResultsPage() {
     (state) => state.travelPreference,
   )
   const setPriorityStep = usePriorityStore((state) => state.setPriorityStep)
+  const { t } = useTranslation()
   const hiddenRiskUserState: HiddenRiskUserState | null =
     riskElement !== null &&
     riskTreatment !== null &&
@@ -67,9 +69,9 @@ export function ResultsPage() {
     return (
       <section aria-labelledby="results-access-title">
         <PageHero
-          description="Complete City Type and run matching before viewing your three destination scenarios."
-          eyebrow="Results"
-          title="Your matching results are not ready"
+          description={t('results.notReady.description')}
+          eyebrow={t('results.eyebrow')}
+          title={t('results.notReady.title')}
           titleId="results-access-title"
         />
         <button
@@ -78,7 +80,7 @@ export function ResultsPage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back to City Type
+          {t('matching.backCityType')}
         </button>
       </section>
     )
@@ -88,24 +90,22 @@ export function ResultsPage() {
     <section aria-labelledby="results-title">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="cf-eyebrow">Results</p>
+          <p className="cf-eyebrow">{t('results.eyebrow')}</p>
           <h1
             className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-6xl"
             id="results-title"
           >
-            Your Top 3 City Fit Scenarios
+            {t('results.title')}
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
-            These results compare your selected job opportunities with
-            practical living scenarios in Fukuoka, Hiroshima, and Nagasaki.
+            {t('results.description')}
           </p>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            The highest score is a starting point. Review the trade-offs and
-            choose the option that feels right for you.
+            {t('results.guidance')}
           </p>
         </div>
         <span className="cf-meta-badge w-fit shrink-0">
-          Local deterministic demo data
+          {t('common.localDeterministicDemoData')}
         </span>
       </div>
 
@@ -119,6 +119,7 @@ export function ResultsPage() {
               hiddenRisks={generateHiddenRisks(
                 result,
                 hiddenRiskUserState,
+                t,
               )}
               key={result.destinationCityId}
               onShowBack={() => showResultCardBack(resultId)}
@@ -134,7 +135,7 @@ export function ResultsPage() {
       </div>
 
       <nav
-        aria-label="Results navigation"
+        aria-label={t('results.eyebrow')}
         className="cf-navigation"
       >
         <button
@@ -143,7 +144,7 @@ export function ResultsPage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back to City Type
+          {t('matching.backCityType')}
         </button>
         <button
           className="cf-secondary-action"
@@ -154,7 +155,7 @@ export function ResultsPage() {
           type="button"
         >
           <SlidersHorizontal aria-hidden="true" className="size-4" />
-          Adjust Priorities
+          {t('results.adjust')}
         </button>
       </nav>
     </section>

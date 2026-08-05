@@ -2,6 +2,8 @@ import { BriefcaseBusiness, Check, MapPin } from 'lucide-react'
 import { formatAnnualSalary } from '@/lib/formatters'
 import { cn } from '@/lib/utils'
 import type { Job } from '@/types/job'
+import { getEmploymentTypeLabel, getJobCopy } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type JobCardProps = {
   job: Job
@@ -10,6 +12,9 @@ type JobCardProps = {
 }
 
 export function JobCard({ job, isSelected, onToggle }: JobCardProps) {
+  const { language, t } = useTranslation()
+  const copy = getJobCopy(job, t)
+
   return (
     <button
       aria-pressed={isSelected}
@@ -22,7 +27,7 @@ export function JobCard({ job, isSelected, onToggle }: JobCardProps) {
     >
       <div className="flex w-full items-start justify-between gap-3">
         <p className="text-xs font-semibold tracking-wide text-muted-foreground">
-          {job.companyName}
+          {copy.companyName}
         </p>
         <span
           className={cn(
@@ -33,38 +38,61 @@ export function JobCard({ job, isSelected, onToggle }: JobCardProps) {
           )}
         >
           {isSelected && <Check aria-hidden="true" className="size-3" />}
-          {isSelected ? 'Selected' : 'Select'}
+          {isSelected ? t('common.selected') : t('common.select')}
         </span>
       </div>
 
       <h2 className="mt-7 text-xl font-semibold leading-snug tracking-[-0.025em]">
-        {job.roleTitle}
+        {copy.roleTitle}
       </h2>
 
       <dl className="mt-5 space-y-3 text-sm">
         <div className="flex items-center gap-2">
           <MapPin aria-hidden="true" className="size-4 text-muted-foreground" />
-          <dt className="sr-only">Current job location</dt>
-          <dd>{job.currentCity}</dd>
+          <dt className="sr-only">
+            {t(
+              job.internalOpportunity
+                ? 'jobs.card.assignmentLocation'
+                : 'jobs.card.currentLocation',
+            )}
+          </dt>
+          <dd>{copy.currentCity}</dd>
         </div>
         <div className="flex items-center gap-2">
           <BriefcaseBusiness
             aria-hidden="true"
             className="size-4 text-muted-foreground"
           />
-          <dt className="sr-only">Employment type</dt>
-          <dd>{job.employmentType}</dd>
+          <dt className="sr-only">{t('jobs.card.employmentType')}</dt>
+          <dd>{getEmploymentTypeLabel(job.employmentType, t)}</dd>
         </div>
         <div>
-          <dt className="text-xs font-medium text-muted-foreground">Annual salary</dt>
+          <dt className="text-xs font-medium text-muted-foreground">
+            {t('jobs.card.annualSalary')}
+          </dt>
           <dd className="mt-1 text-lg font-semibold tracking-[-0.02em]">
-            {formatAnnualSalary(job.annualSalary)}
+            {formatAnnualSalary(job.annualSalary, language)}
           </dd>
         </div>
       </dl>
 
+      {copy.department && (
+        <p className="mt-4 text-xs leading-5 text-muted-foreground">
+          <span className="font-medium text-foreground">
+            {t('jobs.card.department')}:
+          </span>{' '}
+          {copy.department}
+        </p>
+      )}
+
+      {copy.salaryContext && (
+        <p className="mt-2 text-xs leading-5 text-muted-foreground">
+          {copy.salaryContext}
+        </p>
+      )}
+
       <p className="mt-auto border-t border-border/70 pt-5 text-sm leading-6 text-muted-foreground">
-        {job.workStyleDescription}
+        {copy.workStyleDescription}
       </p>
     </button>
   )

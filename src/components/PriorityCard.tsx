@@ -1,6 +1,8 @@
 import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { PriorityElementDefinition } from '@/types/priority'
+import { getElementCopy } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type PriorityCardProps = {
   element: PriorityElementDefinition
@@ -17,6 +19,9 @@ export function PriorityCard({
   isDisabled,
   onToggle,
 }: PriorityCardProps) {
+  const { t } = useTranslation()
+  const copy = getElementCopy(element, t)
+
   return (
     <button
       aria-pressed={isSelected}
@@ -30,7 +35,9 @@ export function PriorityCard({
       type="button"
     >
       <div className="flex w-full items-start justify-between gap-4">
-        <h2 className="text-lg font-semibold tracking-[-0.02em]">{element.displayName}</h2>
+        <h2 className="text-lg font-semibold tracking-[-0.02em]">
+          {copy.displayName}
+        </h2>
         <span
           className={cn(
             'inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[0.6875rem] font-semibold',
@@ -40,14 +47,14 @@ export function PriorityCard({
           )}
         >
           {isSelected && <Check aria-hidden="true" className="size-3" />}
-          {isSelected ? 'Selected' : 'Select'}
+          {isSelected ? t('common.selected') : t('common.select')}
         </span>
       </div>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        {element.description}
+        {copy.description}
       </p>
       <p className="mt-auto pt-6 text-xs font-medium text-muted-foreground">
-        Questionnaire score <strong className="ml-1 text-lg text-foreground">{score}</strong>
+        {t('priority.questionnaireScore', { score })}
       </p>
     </button>
   )

@@ -1,5 +1,7 @@
 import { cn } from '@/lib/utils'
 import type { PriorityElementDefinition } from '@/types/priority'
+import { getElementCopy } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type ElementScoreBarProps = {
   element: PriorityElementDefinition
@@ -17,27 +19,32 @@ export function ElementScoreBar({
   isTopElement,
 }: ElementScoreBarProps) {
   const percentage = (score / maximumScore) * 100
+  const { t } = useTranslation()
+  const copy = getElementCopy(element, t)
 
   return (
     <div className="rounded-xl bg-muted/45 p-4">
       <div className="flex items-center justify-between gap-4 text-sm">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium">{element.displayName}</span>
+          <span className="font-medium">{copy.displayName}</span>
           {isTopElement && (
             <span className="rounded-full border border-primary/25 bg-primary/[0.055] px-2.5 py-0.5 text-xs font-medium text-primary">
-              Strongest
+              {t('cityType.strongestBadge')}
             </span>
           )}
           {isPriority && (
             <span className="rounded-full bg-background px-2.5 py-0.5 text-xs text-muted-foreground shadow-[var(--shadow-1)]">
-              Priority +2
+              {t('cityType.priorityBonus')}
             </span>
           )}
         </div>
         <strong>{score}</strong>
       </div>
       <div
-        aria-label={`${element.displayName}: ${score} points`}
+        aria-label={t('cityType.pointsAria', {
+          element: copy.displayName,
+          score,
+        })}
         aria-valuemax={maximumScore}
         aria-valuemin={0}
         aria-valuenow={score}

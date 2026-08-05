@@ -4,24 +4,25 @@ import { PageHero } from '@/components/PageHero'
 import { usePriorityStore } from '@/hooks/usePriorityStore'
 import { cn } from '@/lib/utils'
 import type { TravelPreference } from '@/types/constraints'
+import { useTranslation } from '@/i18n/useTranslation'
 
 const rentBurdenOptions = [25, 30, 35, 40]
 const commuteOptions = [30, 45, 60, 75]
 const travelOptions: Array<{
   value: TravelPreference
-  label: string
+  labelKey: string
 }> = [
   {
     value: 'public_transport_preferred',
-    label: 'Public transport should cover most everyday needs',
+    labelKey: 'constraints.publicTransport',
   },
   {
     value: 'car_optional',
-    label: 'Occasional car use is acceptable',
+    labelKey: 'constraints.carOptional',
   },
   {
     value: 'car_acceptable',
-    label: 'Regular car use is acceptable',
+    labelKey: 'constraints.carAcceptable',
   },
 ]
 
@@ -34,6 +35,7 @@ export function PersonalConstraintsStep({
   onBack,
   onContinue,
 }: PersonalConstraintsStepProps) {
+  const { t } = useTranslation()
   const maxRentBurdenPercent = usePriorityStore(
     (state) => state.maxRentBurdenPercent,
   )
@@ -63,9 +65,9 @@ export function PersonalConstraintsStep({
   return (
     <section aria-labelledby="personal-constraints-title">
       <PageHero
-        description="These limits help City Fit identify unsuitable living scenarios and highlight important trade-offs."
-        eyebrow="Priority Confirmation · Step 2 of 2"
-        title="Set Your Practical Limits"
+        description={t('constraints.description')}
+        eyebrow={t('constraints.eyebrow')}
+        title={t('constraints.title')}
         titleId="personal-constraints-title"
       />
 
@@ -73,14 +75,13 @@ export function PersonalConstraintsStep({
         aria-live="polite"
         className="cf-meta-badge mt-7"
       >
-        {completedConstraintCount} of 3 limits selected
+        {t('constraints.completed', { count: completedConstraintCount })}
       </p>
 
       <div className="mt-8 space-y-5">
         <fieldset className="cf-surface p-6 sm:p-7">
           <legend className="px-1 text-lg font-semibold leading-7 tracking-[-0.02em]">
-            What is the maximum share of your monthly take-home pay you would
-            accept for rent?
+            {t('constraints.rentQuestion')}
           </legend>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {rentBurdenOptions.map((percent) => (
@@ -98,14 +99,14 @@ export function PersonalConstraintsStep({
 
         <fieldset className="cf-surface p-6 sm:p-7">
           <legend className="px-1 text-lg font-semibold leading-7 tracking-[-0.02em]">
-            What is the longest one-way commute you would usually accept?
+            {t('constraints.commuteQuestion')}
           </legend>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {commuteOptions.map((minutes) => (
               <ConstraintOption
                 isSelected={maxCommuteMinutes === minutes}
                 key={minutes}
-                label={`${minutes} minutes`}
+                label={t('common.minutes', { count: minutes })}
                 name="maximum-commute"
                 onSelect={setMaxCommuteMinutes}
                 value={minutes}
@@ -116,14 +117,14 @@ export function PersonalConstraintsStep({
 
         <fieldset className="cf-surface p-6 sm:p-7">
           <legend className="px-1 text-lg font-semibold leading-7 tracking-[-0.02em]">
-            How much would you accept depending on a car for everyday travel?
+            {t('constraints.carQuestion')}
           </legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {travelOptions.map((option) => (
               <ConstraintOption
                 isSelected={travelPreference === option.value}
                 key={option.value}
-                label={option.label}
+                label={t(option.labelKey)}
                 name="travel-preference"
                 onSelect={setTravelPreference}
                 value={option.value}
@@ -134,7 +135,7 @@ export function PersonalConstraintsStep({
       </div>
 
       <nav
-        aria-label="Personal Constraints navigation"
+        aria-label={t('constraints.title')}
         className="cf-navigation"
       >
         <button
@@ -143,7 +144,7 @@ export function PersonalConstraintsStep({
           type="button"
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
-          Back
+          {t('common.back')}
         </button>
         <button
           className={cn(
@@ -154,7 +155,7 @@ export function PersonalConstraintsStep({
           onClick={onContinue}
           type="button"
         >
-          Continue to City Type
+          {t('constraints.continue')}
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
       </nav>

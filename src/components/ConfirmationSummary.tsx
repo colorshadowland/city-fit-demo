@@ -3,6 +3,8 @@ import { formatDemoDate } from '@/lib/formatters'
 import type { CityMatchResult } from '@/types/matching'
 import type { DemoRegistration } from '@/types/registration'
 import type { TrialDayDefinition } from '@/types/trial'
+import { getCityName, getTrialCopy } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type ConfirmationSummaryProps = {
   registration: DemoRegistration
@@ -15,6 +17,14 @@ export function ConfirmationSummary({
   result,
   trialDefinition,
 }: ConfirmationSummaryProps) {
+  const { language, t } = useTranslation()
+  const cityName = getCityName(
+    result.destinationCityId,
+    result.destinationCityName,
+    t,
+  )
+  const trialCopy = getTrialCopy(trialDefinition, t)
+
   return (
     <section
       aria-labelledby="confirmation-summary-title"
@@ -26,39 +36,51 @@ export function ConfirmationSummary({
         </span>
         <div>
           <p className="text-sm font-medium text-muted-foreground">
-            Demo interest confirmed
+            {t('confirmation.summary.label')}
           </p>
           <h2
             className="mt-1 text-3xl font-semibold tracking-[-0.04em]"
             id="confirmation-summary-title"
           >
-            {result.destinationCityName}
+            {cityName}
           </h2>
         </div>
       </div>
 
       <dl className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl bg-muted/55 p-4 sm:col-span-2">
-          <dt className="text-xs text-muted-foreground">Trial Day</dt>
-          <dd className="mt-1 font-medium">{trialDefinition.title}</dd>
+          <dt className="text-xs text-muted-foreground">
+            {t('confirmation.summary.trial')}
+          </dt>
+          <dd className="mt-1 font-medium">{trialCopy.title}</dd>
         </div>
         <div className="rounded-xl bg-muted/55 p-4">
-          <dt className="text-xs text-muted-foreground">Demo date</dt>
+          <dt className="text-xs text-muted-foreground">
+            {t('confirmation.summary.date')}
+          </dt>
           <dd className="mt-1 font-medium">
             <time dateTime={registration.selectedDate}>
-              {formatDemoDate(registration.selectedDate)}
+              {formatDemoDate(registration.selectedDate, language)}
             </time>
           </dd>
         </div>
         <div className="rounded-xl bg-muted/55 p-4">
-          <dt className="text-xs text-muted-foreground">Participants</dt>
+          <dt className="text-xs text-muted-foreground">
+            {t('confirmation.summary.participants')}
+          </dt>
           <dd className="mt-1 font-medium">
-            {registration.participants}{' '}
-            {registration.participants === 1 ? 'person' : 'people'}
+            {registration.participants}{language === 'en' ? ' ' : ''}
+            {t(
+              registration.participants === 1
+                ? 'common.person'
+                : 'common.people',
+            )}
           </dd>
         </div>
         <div className="rounded-xl bg-muted/55 p-4 sm:col-span-2">
-          <dt className="text-xs text-muted-foreground">Display name</dt>
+          <dt className="text-xs text-muted-foreground">
+            {t('confirmation.summary.displayName')}
+          </dt>
           <dd className="mt-1 font-medium">{registration.displayName}</dd>
         </div>
       </dl>

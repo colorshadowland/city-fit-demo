@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
-import { riskTreatmentOptions, riskTreatmentPrompt } from '@/data/questions'
+import { riskTreatmentOptions } from '@/data/questions'
+import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
 import type { RiskTreatment } from '@/types/questionnaire'
 
@@ -12,6 +13,8 @@ export function RiskTreatmentSelector({
   value,
   onChange,
 }: RiskTreatmentSelectorProps) {
+  const { t } = useTranslation()
+
   return (
     <div
       aria-labelledby="risk-treatment-title"
@@ -22,7 +25,7 @@ export function RiskTreatmentSelector({
         className="w-full max-w-full break-words text-xl font-semibold leading-snug tracking-[-0.025em]"
         id="risk-treatment-title"
       >
-        {riskTreatmentPrompt}
+        {t('questionnaire.risk.prompt')}
       </h2>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
         {riskTreatmentOptions.map((option) => {
@@ -45,7 +48,9 @@ export function RiskTreatmentSelector({
                 value={option.value}
               />
               <span className="flex items-center justify-between gap-3">
-                <span className="font-semibold">{option.label}</span>
+                <span className="font-semibold">
+                  {t(`questionnaire.risk.${option.value}.label`)}
+                </span>
                 {isSelected && (
                   <span className="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground">
                     <Check aria-hidden="true" className="size-3.5" />
@@ -53,7 +58,7 @@ export function RiskTreatmentSelector({
                 )}
               </span>
               <span className="mt-2 block min-w-0 break-words text-sm leading-6 text-muted-foreground">
-                {option.description}
+                {t(`questionnaire.risk.${option.value}.description`)}
               </span>
             </label>
           )

@@ -1,6 +1,7 @@
 import { CheckCircle2, Users } from 'lucide-react'
 import { participantOptions } from '@/lib/registration'
 import { cn } from '@/lib/utils'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type ParticipantSelectorProps = {
   capacity: number
@@ -15,12 +16,13 @@ export function ParticipantSelector({
   selectedCount,
   onSelect,
 }: ParticipantSelectorProps) {
+  const { t } = useTranslation()
+
   return (
     <fieldset aria-describedby={errorMessage ? 'participants-error' : undefined}>
-      <legend className="font-semibold">Number of participants</legend>
+      <legend className="font-semibold">{t('registration.participants')}</legend>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Choose 1–4 people. This does not check or reserve the fictional
-        capacity of {capacity}.
+        {t('registration.participantsHelp', { capacity })}
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {participantOptions.map((count) => {
