@@ -3,34 +3,35 @@ import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { ConfirmationSummary } from '@/components/ConfirmationSummary'
 import { Button } from '@/components/ui/button'
-import { useCityTypeStore } from '@/hooks/useCityTypeStore'
-import { useJobSelectionStore } from '@/hooks/useJobSelectionStore'
 import { useMatchingStore } from '@/hooks/useMatchingStore'
-import { usePriorityStore } from '@/hooks/usePriorityStore'
-import { useQuestionnaireStore } from '@/hooks/useQuestionnaireStore'
 import { useRegistrationStore } from '@/hooks/useRegistrationStore'
 import {
   isValidConfirmedRegistration,
   resolveSelectedTrialContext,
 } from '@/lib/registration'
+import { useTranslation } from '@/i18n/useTranslation'
+import { resetDemoJourney } from '@/lib/resetDemo'
 
 function ConfirmationAccessFallback({ onBack }: { onBack: () => void }) {
+  const { t } = useTranslation()
+
   return (
     <section aria-labelledby="confirmation-access-title">
-      <p className="text-sm font-medium text-muted-foreground">Confirmation</p>
+      <p className="text-sm font-medium text-muted-foreground">
+        {t('nav.confirmation.title')}
+      </p>
       <h1
         className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
         id="confirmation-access-title"
       >
-        No demo interest has been confirmed
+        {t('confirmation.access.title')}
       </h1>
       <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-        Choose a valid City Fit Trial and complete its mock registration before
-        viewing a confirmation.
+        {t('confirmation.access.description')}
       </p>
       <Button className="mt-8" onClick={onBack} size="lg" type="button">
         <ArrowLeft aria-hidden="true" />
-        Back to Top 3
+        {t('trial.backTop3')}
       </Button>
     </section>
   )
@@ -50,24 +51,13 @@ export function ConfirmationPage() {
     (state) => state.selectedDestinationCityId,
   )
   const selectedTrialId = useMatchingStore((state) => state.selectedTrialId)
-  const resetMatching = useMatchingStore((state) => state.resetMatching)
   const registrationStatus = useRegistrationStore(
     (state) => state.registrationStatus,
   )
   const demoRegistration = useRegistrationStore(
     (state) => state.demoRegistration,
   )
-  const resetRegistration = useRegistrationStore(
-    (state) => state.resetRegistration,
-  )
-  const resetJobSelection = useJobSelectionStore(
-    (state) => state.resetJobSelection,
-  )
-  const resetQuestionnaire = useQuestionnaireStore(
-    (state) => state.resetQuestionnaire,
-  )
-  const resetPriorities = usePriorityStore((state) => state.resetPriorities)
-  const resetCityType = useCityTypeStore((state) => state.resetCityType)
+  const { t } = useTranslation()
   const selectedTrialContext = resolveSelectedTrialContext({
     matchingStatus,
     cityMatchResults,
@@ -95,20 +85,15 @@ export function ConfirmationPage() {
   const { result, trialDefinition } = selectedTrialContext
 
   function restartDemo() {
-    resetRegistration()
-    resetMatching()
-    resetCityType()
-    resetPriorities()
-    resetQuestionnaire()
-    resetJobSelection()
-    navigate('/jobs', { replace: true })
+    resetDemoJourney()
+    navigate('/user-type', { replace: true })
   }
 
   return (
     <section aria-labelledby="confirmation-title">
       <div aria-live="polite" role="status">
         <p className="text-sm font-medium text-muted-foreground">
-          Demo confirmation
+          {t('confirmation.eyebrow')}
         </p>
         <h1
           className="mt-3 text-3xl font-semibold tracking-tight outline-none sm:text-4xl"
@@ -116,11 +101,10 @@ export function ConfirmationPage() {
           ref={headingRef}
           tabIndex={-1}
         >
-          Interest Recorded
+          {t('confirmation.title')}
         </h1>
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-          This is a demo confirmation only. No booking was created and no
-          personal data was sent.
+          {t('confirmation.description')}
         </p>
       </div>
 
@@ -133,16 +117,14 @@ export function ConfirmationPage() {
       </div>
 
       <section className="mt-8 rounded-lg border bg-muted/30 p-5">
-        <h2 className="font-semibold">What would happen next</h2>
+        <h2 className="font-semibold">{t('confirmation.next.title')}</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          In a production service, the user would receive verified availability
-          and further instructions from the Trial Day organizer. Nothing has
-          been sent or reserved in this demo.
+          {t('confirmation.next.description')}
         </p>
       </section>
 
       <nav
-        aria-label="Confirmation navigation"
+        aria-label={t('nav.confirmation.title')}
         className="mt-10 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <Button
@@ -152,7 +134,7 @@ export function ConfirmationPage() {
           variant="outline"
         >
           <RotateCcw aria-hidden="true" />
-          Restart Demo
+          {t('confirmation.restart')}
         </Button>
         <Button
           onClick={() => navigate('/results')}
@@ -160,7 +142,7 @@ export function ConfirmationPage() {
           type="button"
         >
           <ArrowLeft aria-hidden="true" />
-          Back to Top 3
+          {t('trial.backTop3')}
         </Button>
       </nav>
     </section>

@@ -4,27 +4,31 @@ import type {
   FormattedFitReason,
 } from '@/types/matching'
 import type { CityFitElement } from '@/types/questionnaire'
+import { getElementCopy, getJobCopy } from '@/i18n/domain'
+import type { Translator } from '@/i18n/translations'
 
 const explanationByElement: Record<
   CityFitElement,
-  (result: CityMatchResult) => string
+  (result: CityMatchResult, t: Translator) => string
 > = {
-  housing: (result) =>
-    `Your salary produces a modeled rent burden of ${result.bestScenario.rentBurdenPercent}% in this scenario.`,
-  mobility: (result) =>
-    `The scenario models a ${result.bestScenario.livingScenario.commuteMinutes}-minute one-way commute.`,
-  career: (result) =>
-    `The modeled destination scores well for career access around your selected ${result.bestScenario.jobContext.roleTitle} opportunity.`,
-  dailyLife: () =>
-    'The scenario scores well for services and everyday convenience.',
-  socialFit: () =>
-    'The scenario supports safety and newcomer comfort.',
-  resilience: () =>
-    'The scenario performs well for family support and service continuity.',
+  housing: (result, t) =>
+    t('fit.housing', { burden: result.bestScenario.rentBurdenPercent }),
+  mobility: (result, t) =>
+    t('fit.mobility', {
+      minutes: result.bestScenario.livingScenario.commuteMinutes,
+    }),
+  career: (result, t) =>
+    t('fit.career', {
+      role: getJobCopy(result.bestScenario.jobContext, t).roleTitle,
+    }),
+  dailyLife: (_result, t) => t('fit.dailyLife'),
+  socialFit: (_result, t) => t('fit.socialFit'),
+  resilience: (_result, t) => t('fit.resilience'),
 }
 
 export function formatFitReasons(
   result: CityMatchResult,
+  t: Translator,
 ): FormattedFitReason[] {
   return [...result.bestScenario.contributions]
     .sort((first, second) => {
@@ -41,11 +45,16 @@ export function formatFitReasons(
     .slice(0, 3)
     .map((contribution) => ({
       element: contribution.element,
-      label:
-        priorityElements.find(
-          (element) => element.id === contribution.element,
-        )?.displayName ?? contribution.element,
-      explanation: explanationByElement[contribution.element](result),
+      label: (() => {
+        const element = priorityElements.find(
+          (definition) => definition.id === contribution.element,
+        )
+
+        return element
+          ? getElementCopy(element, t).displayName
+          : contribution.element
+      })(),
+      explanation: explanationByElement[contribution.element](result, t),
       scenarioScore: contribution.scenarioScore,
       weightedContribution: contribution.weightedContribution,
     }))

@@ -11,11 +11,14 @@ export function AppLayout() {
     0,
   )
   const usesWideLayout = pathname === '/results'
+  const showsProgress = pathname !== '/user-type'
 
   return (
     <div className="min-h-svh bg-background text-foreground">
       <AppHeader />
-      <ProgressIndicator currentIndex={currentIndex} steps={flowSteps} />
+      {showsProgress && (
+        <ProgressIndicator currentIndex={currentIndex} steps={flowSteps} />
+      )}
       <main
         className={cn(
           'mx-auto w-full px-6 py-16',

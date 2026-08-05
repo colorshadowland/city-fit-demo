@@ -7,6 +7,8 @@ import type {
   CityMatchResult,
   HiddenRisk,
 } from '@/types/matching'
+import { getCityName } from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type CityResultCardProps = {
   cardSide: CardSide
@@ -30,6 +32,12 @@ export function CityResultCard({
   const backActionRef = useRef<HTMLButtonElement>(null)
   const previousSideRef = useRef(cardSide)
   const showsBack = cardSide === 'back'
+  const { t } = useTranslation()
+  const cityName = getCityName(
+    result.destinationCityId,
+    result.destinationCityName,
+    t,
+  )
 
   useEffect(() => {
     if (previousSideRef.current === cardSide) return
@@ -45,7 +53,7 @@ export function CityResultCard({
 
   return (
     <article
-      aria-label={`${result.destinationCityName} result card`}
+      aria-label={t('result.cardAria', { city: cityName })}
       className="h-full [perspective:1400px]"
     >
       <motion.div

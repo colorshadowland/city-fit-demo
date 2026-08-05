@@ -8,4 +8,8 @@ export type Job = {
   annualSalary: number
   employmentType: EmploymentType
   workStyleDescription: string
+  departmentOrBusinessArea?: string
+  annualSalaryContext?: string
+  internalOpportunity?: true
+  demoData?: true
 }

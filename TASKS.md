@@ -49,6 +49,47 @@
 
 ---
 
+# Milestone 2.5 — User Type and Language
+
+## Functional
+
+- [x] Add User-Type Selection page
+- [x] Add Internal User option
+- [x] Add External User option
+- [x] Store selected user type
+- [x] Add internal opportunity context
+- [x] Add external job-seeker context
+- [x] Add global English/Japanese selector
+- [x] Translate all visible interface content
+- [x] Preserve language across navigation
+- [x] Reset user journey to User-Type Selection
+
+## Technical
+
+- [x] Add type-safe UserType model
+- [x] Add type-safe Language model
+- [x] Add centralized translation system
+- [x] Add localized data fields
+- [x] Update protected-route validation
+- [x] Update progress behavior
+- [x] Build passes
+- [x] Lint passes
+
+## UI Review
+
+- [ ] Review User-Type Selection page
+- [ ] Review internal/external mode distinction
+- [ ] Review Japanese typography
+- [ ] Review mobile language selector
+- [ ] Review translated text wrapping
+
+## Design Freeze
+
+- [ ] Freeze
+- [x] Temporary
+
+---
+
 # Milestone 3 — Mock Job Comparison
 
 ## Functional

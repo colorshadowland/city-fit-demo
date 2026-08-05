@@ -1,6 +1,13 @@
 import { BriefcaseBusiness, Clock3, Home, MapPin, Users } from 'lucide-react'
 import type { CityMatchResult } from '@/types/matching'
 import type { TrialDayDefinition } from '@/types/trial'
+import {
+  getCityName,
+  getJobCopy,
+  getScenarioCopy,
+  getTrialCopy,
+} from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 type RegistrationSummaryProps = {
   result: CityMatchResult
@@ -12,6 +19,15 @@ export function RegistrationSummary({
   trialDefinition,
 }: RegistrationSummaryProps) {
   const scenario = result.bestScenario
+  const { t } = useTranslation()
+  const cityName = getCityName(
+    result.destinationCityId,
+    result.destinationCityName,
+    t,
+  )
+  const jobCopy = getJobCopy(scenario.jobContext, t)
+  const livingCopy = getScenarioCopy(scenario.livingScenario, t)
+  const trialCopy = getTrialCopy(trialDefinition, t)
 
   return (
     <section
@@ -21,17 +37,17 @@ export function RegistrationSummary({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-muted-foreground">
-            Selected City Fit Trial
+            {t('registration.summary.label')}
           </p>
           <h2
             className="mt-2 text-2xl font-semibold"
             id="registration-summary-title"
           >
-            {trialDefinition.title}
+            {trialCopy.title}
           </h2>
         </div>
         <span className="rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-          Demo data
+          {t('common.demoData')}
         </span>
       </div>
 
@@ -39,8 +55,10 @@ export function RegistrationSummary({
         <div className="flex gap-3 rounded-lg bg-muted/50 p-4">
           <MapPin aria-hidden="true" className="size-5 text-muted-foreground" />
           <div>
-            <dt className="text-xs text-muted-foreground">Destination city</dt>
-            <dd className="mt-1 font-medium">{result.destinationCityName}</dd>
+            <dt className="text-xs text-muted-foreground">
+              {t('registration.destination')}
+            </dt>
+            <dd className="mt-1 font-medium">{cityName}</dd>
           </div>
         </div>
         <div className="flex gap-3 rounded-lg bg-muted/50 p-4">
@@ -49,18 +67,20 @@ export function RegistrationSummary({
             className="size-5 text-muted-foreground"
           />
           <div>
-            <dt className="text-xs text-muted-foreground">Selected role</dt>
-            <dd className="mt-1 font-medium">{scenario.jobContext.roleTitle}</dd>
+            <dt className="text-xs text-muted-foreground">
+              {t('registration.selectedRole')}
+            </dt>
+            <dd className="mt-1 font-medium">{jobCopy.roleTitle}</dd>
           </div>
         </div>
         <div className="flex gap-3 rounded-lg bg-muted/50 p-4">
           <Home aria-hidden="true" className="size-5 text-muted-foreground" />
           <div>
             <dt className="text-xs text-muted-foreground">
-              Modeled residential area
+              {t('registration.area')}
             </dt>
             <dd className="mt-1 font-medium">
-              {scenario.livingScenario.areaName}
+              {livingCopy.areaName}
             </dd>
           </div>
         </div>
@@ -71,7 +91,9 @@ export function RegistrationSummary({
               className="size-5 text-muted-foreground"
             />
             <div>
-              <dt className="text-xs text-muted-foreground">Duration</dt>
+              <dt className="text-xs text-muted-foreground">
+                {t('registration.duration')}
+              </dt>
               <dd className="mt-1 font-medium">{trialDefinition.duration}</dd>
             </div>
           </div>
@@ -81,9 +103,11 @@ export function RegistrationSummary({
               className="size-5 text-muted-foreground"
             />
             <div>
-              <dt className="text-xs text-muted-foreground">Capacity</dt>
+              <dt className="text-xs text-muted-foreground">
+                {t('registration.capacity')}
+              </dt>
               <dd className="mt-1 font-medium">
-                {trialDefinition.capacity} people
+                {t('trial.capacityValue', { count: trialDefinition.capacity })}
               </dd>
             </div>
           </div>

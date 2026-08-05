@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom'
 import { TrialSummary } from '@/components/TrialSummary'
 import { TrialTimeline } from '@/components/TrialTimeline'
 import { Button } from '@/components/ui/button'
-import { trialDataNotice, getTrialDayByCity } from '@/data/trialDays'
+import { getTrialDayByCity } from '@/data/trialDays'
 import { useCityTypeStore } from '@/hooks/useCityTypeStore'
 import { useMatchingStore } from '@/hooks/useMatchingStore'
 import { usePriorityStore } from '@/hooks/usePriorityStore'
@@ -25,24 +25,34 @@ import {
   getPriorityLabel,
 } from '@/lib/trialDay'
 import type { HiddenRiskUserState } from '@/types/matching'
+import {
+  getCityName,
+  getJobCopy,
+  getScenarioCopy,
+  getTrialCopy,
+} from '@/i18n/domain'
+import { useTranslation } from '@/i18n/useTranslation'
 
 function TrialAccessFallback({ onBack }: { onBack: () => void }) {
+  const { t } = useTranslation()
+
   return (
     <section aria-labelledby="trial-access-title">
-      <p className="text-sm font-medium text-muted-foreground">Trial Day</p>
+      <p className="text-sm font-medium text-muted-foreground">
+        {t('nav.trial.title')}
+      </p>
       <h1
         className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
         id="trial-access-title"
       >
-        Choose a City Fit scenario first
+        {t('trial.access.title')}
       </h1>
       <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-        Open one of your result cards, review its trade-offs, and choose its
-        City Fit Trial before continuing.
+        {t('trial.access.description')}
       </p>
       <Button className="mt-8" onClick={onBack} size="lg" type="button">
         <ArrowLeft aria-hidden="true" />
-        Back to Top 3
+        {t('trial.backTop3')}
       </Button>
     </section>
   )
@@ -83,6 +93,7 @@ export function TrialDayPage() {
   const finalElementScores = useCityTypeStore(
     (state) => state.finalElementScores,
   )
+  const { language, t } = useTranslation()
 
   const selectedResult = cityMatchResults.find(
     (result) => result.bestScenario.evaluationId === selectedResultId,
@@ -140,18 +151,30 @@ export function TrialDayPage() {
   }
 
   const scenario = selectedResult.bestScenario
+  const cityName = getCityName(
+    selectedResult.destinationCityId,
+    selectedResult.destinationCityName,
+    t,
+  )
+  const jobCopy = getJobCopy(scenario.jobContext, t)
+  const scenarioCopy = getScenarioCopy(scenario.livingScenario, t)
+  const trialCopy = getTrialCopy(trialDefinition, t)
   const itinerary = buildPersonalizedTrialItinerary(
     selectedPriorities,
     selectedResult,
     trialDefinition,
+    t,
+    language,
   )
   const hiddenRisks = generateHiddenRisks(
     selectedResult,
     hiddenRiskUserState,
+    t,
   )
   const attentionPoints = buildTrialAttentionPoints(
     hiddenRisks,
     selectedResult,
+    t,
   )
 
   return (
@@ -159,90 +182,98 @@ export function TrialDayPage() {
       <div className="border-b pb-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-medium text-muted-foreground">
-            {selectedResult.destinationCityName} City Fit Trial
+            {t('trial.badge', { city: cityName })}
           </p>
           <span className="rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-            Fictional demo data
+            {t('common.fictionalDemoData')}
           </span>
         </div>
         <h1
           className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
           id="trial-day-title"
         >
-          {trialDefinition.title}
+          {trialCopy.title}
         </h1>
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-          Test whether this recommended living scenario feels realistic before
-          you make a decision. This is decision support—not tourism, booking,
-          ticketing, a job interview, or a real event listing.
+          {t('trial.description')}
         </p>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-          {trialDataNotice}
+          {t('trial.notice')}
         </p>
       </div>
 
       <div className="mt-8">
         <TrialSummary
-          cityName={selectedResult.destinationCityName}
+          cityName={cityName}
           trialDefinition={trialDefinition}
         />
       </div>
 
       <section aria-labelledby="scenario-summary-title" className="mt-10">
         <h2 className="text-xl font-semibold" id="scenario-summary-title">
-          Scenario you are testing
+          {t('trial.scenario')}
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          The original job location is recruitment context. Your modeled
-          destination is {selectedResult.destinationCityName}.
+          {t('trial.scenarioDescription', { city: cityName })}
         </p>
         <dl className="mt-5 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border bg-card p-4 sm:col-span-2">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <MapPin aria-hidden="true" className="size-4" />
-              Modeled destination
+              {t('trial.modeledDestination')}
             </dt>
             <dd className="mt-2 text-lg font-semibold">
-              {selectedResult.destinationCityName} ·{' '}
-              {scenario.livingScenario.areaName}
+              {cityName} · {scenarioCopy.areaName}
             </dd>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              {scenario.livingScenario.description}
+              {scenarioCopy.description}
             </p>
           </div>
           <div className="rounded-lg border bg-card p-4">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <BriefcaseBusiness aria-hidden="true" className="size-4" />
-              Selected opportunity
+              {t('trial.selectedOpportunity')}
             </dt>
-            <dd className="mt-2 font-semibold">{scenario.jobContext.roleTitle}</dd>
+            <dd className="mt-2 font-semibold">{jobCopy.roleTitle}</dd>
             <p className="mt-1 text-sm text-muted-foreground">
-              {scenario.jobContext.companyName}
+              {jobCopy.companyName}
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Original job location: {scenario.jobContext.originalJobLocation}
+              {t('trial.originalLocation', { location: jobCopy.currentCity })}
             </p>
           </div>
           <div className="rounded-lg border bg-card p-4">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <WalletCards aria-hidden="true" className="size-4" />
-              Salary and housing model
+              {t('trial.salaryHousing')}
             </dt>
             <dd className="mt-2 font-semibold">
-              {formatAnnualSalary(scenario.jobContext.annualSalary)} annually
+              {t('common.annual', {
+                amount: formatAnnualSalary(
+                  scenario.jobContext.annualSalary,
+                  language,
+                ),
+              })}
             </dd>
             <p className="mt-1 text-sm text-muted-foreground">
-              {formatMonthlyRent(scenario.livingScenario.monthlyRent)} monthly
-              rent · {scenario.rentBurdenPercent}% burden
+              {t('trial.salaryHousingValue', {
+                rent: formatMonthlyRent(
+                  scenario.livingScenario.monthlyRent,
+                  language,
+                ),
+                burden: scenario.rentBurdenPercent,
+              })}
             </p>
           </div>
           <div className="rounded-lg border bg-card p-4 sm:col-span-2">
             <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <Route aria-hidden="true" className="size-4" />
-              One-way commute
+              {t('trial.commute')}
             </dt>
             <dd className="mt-2 font-semibold">
-              {scenario.livingScenario.commuteMinutes} minutes
+              {t('common.minutes', {
+                count: scenario.livingScenario.commuteMinutes,
+              })}
             </dd>
           </div>
         </dl>
@@ -250,24 +281,25 @@ export function TrialDayPage() {
 
       <section aria-labelledby="trial-priorities-title" className="mt-10">
         <h2 className="text-xl font-semibold" id="trial-priorities-title">
-          Your four confirmed priorities
+          {t('trial.priorities')}
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          These priorities shape the activities and questions used during the
-          day.
+          {t('trial.prioritiesDescription')}
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {selectedPriorities.map((priority) => (
             <li className="rounded-lg border bg-card p-4" key={priority}>
               <div className="flex items-center justify-between gap-3">
-                <span className="font-medium">{getPriorityLabel(priority)}</span>
+                <span className="font-medium">
+                  {getPriorityLabel(priority, t)}
+                </span>
                 <span className="text-sm font-semibold tabular-nums">
                   {finalElementScores[priority]}
                 </span>
               </div>
               {cityTypeTopElements.includes(priority) && (
                 <p className="mt-2 text-xs font-medium text-muted-foreground">
-                  Strongest profile Element
+                  {t('trial.strongest')}
                 </p>
               )}
             </li>
@@ -286,11 +318,10 @@ export function TrialDayPage() {
           />
           <div>
             <h2 className="text-xl font-semibold" id="attention-title">
-              What to Pay Attention To
+              {t('trial.attention')}
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Use these trade-offs from your selected result as active checks,
-              not as automatic reasons to reject the city.
+              {t('trial.attentionDescription')}
             </p>
           </div>
         </div>
@@ -300,7 +331,7 @@ export function TrialDayPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-medium">{point.title}</p>
                 <span className="rounded-full border px-2 py-0.5 text-xs text-muted-foreground">
-                  {getPriorityLabel(point.priorityTag)}
+                  {getPriorityLabel(point.priorityTag, t)}
                 </span>
               </div>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -313,11 +344,10 @@ export function TrialDayPage() {
 
       <section aria-labelledby="timeline-title" className="mt-10">
         <h2 className="text-xl font-semibold" id="timeline-title">
-          Trial Day timeline
+          {t('trial.timeline')}
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Six fictional stops connect the modeled scenario with your priorities
-          and practical limits.
+          {t('trial.timelineDescription')}
         </p>
         <div className="mt-6">
           <TrialTimeline
@@ -329,7 +359,7 @@ export function TrialDayPage() {
       </section>
 
       <nav
-        aria-label="Trial Day navigation"
+        aria-label={t('nav.trial.title')}
         className="mt-12 flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <Button
@@ -339,7 +369,7 @@ export function TrialDayPage() {
           variant="outline"
         >
           <ArrowLeft aria-hidden="true" />
-          Back to Top 3
+          {t('trial.backTop3')}
         </Button>
         <Button
           onClick={() => {
@@ -349,7 +379,7 @@ export function TrialDayPage() {
           size="lg"
           type="button"
         >
-          Check Dates and Join This Trial
+          {t('trial.join')}
           <ArrowRight aria-hidden="true" />
         </Button>
       </nav>

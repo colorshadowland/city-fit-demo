@@ -11,24 +11,28 @@ import {
   getRegistrationValidation,
   resolveSelectedTrialContext,
 } from '@/lib/registration'
+import { useTranslation } from '@/i18n/useTranslation'
 
 function RegistrationAccessFallback({ onBack }: { onBack: () => void }) {
+  const { t } = useTranslation()
+
   return (
     <section aria-labelledby="registration-access-title">
-      <p className="text-sm font-medium text-muted-foreground">Registration</p>
+      <p className="text-sm font-medium text-muted-foreground">
+        {t('nav.registration.title')}
+      </p>
       <h1
         className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
         id="registration-access-title"
       >
-        Choose a valid City Fit Trial first
+        {t('registration.access.title')}
       </h1>
       <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-        Review a result’s trade-offs, open its Trial Day, and continue from that
-        page before recording demo interest.
+        {t('registration.access.description')}
       </p>
       <Button className="mt-8" onClick={onBack} size="lg" type="button">
         <ArrowLeft aria-hidden="true" />
-        Back to Top 3
+        {t('trial.backTop3')}
       </Button>
     </section>
   )
@@ -77,6 +81,7 @@ export function RegistrationPage() {
     selectedDestinationCityId,
     selectedTrialId,
   })
+  const { t } = useTranslation()
 
   useEffect(() => {
     headingRef.current?.focus()
@@ -99,8 +104,8 @@ export function RegistrationPage() {
   const displayNameError =
     displayNameTouched && !validation.displayNameIsValid
       ? displayNameLength === 0
-        ? 'Enter at least one non-space character.'
-        : 'Use no more than 30 characters.'
+        ? t('registration.displayNameEmpty')
+        : t('registration.displayNameLong')
       : undefined
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -134,10 +139,10 @@ export function RegistrationPage() {
       <div className="border-b pb-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-medium text-muted-foreground">
-            Mock Trial Day registration
+            {t('registration.eyebrow')}
           </p>
           <span className="rounded-full border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-            Frontend-only demo
+            {t('common.frontendOnlyDemo')}
           </span>
         </div>
         <h1
@@ -146,11 +151,10 @@ export function RegistrationPage() {
           ref={headingRef}
           tabIndex={-1}
         >
-          Register Your Interest
+          {t('registration.title')}
         </h1>
         <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
-          Choose a demo date and record your interest in this City Fit Trial.
-          No booking or personal data will be submitted.
+          {t('registration.description')}
         </p>
       </div>
 
@@ -165,10 +169,9 @@ export function RegistrationPage() {
         <fieldset
           aria-describedby={dateTouched ? 'trial-date-error' : undefined}
         >
-          <legend className="font-semibold">Choose a demo date</legend>
+          <legend className="font-semibold">{t('registration.chooseDate')}</legend>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            These fixed dates come from the selected local Trial Day data. No
-            capacity is reserved.
+            {t('registration.dateHelp')}
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {trialDefinition.dates.map((date) => (
@@ -186,7 +189,7 @@ export function RegistrationPage() {
           </div>
           {dateTouched && !validation.dateIsValid && (
             <p className="mt-2 text-sm text-destructive" id="trial-date-error">
-              Choose one of the available demo dates.
+              {t('registration.dateError')}
             </p>
           )}
         </fieldset>
@@ -195,7 +198,7 @@ export function RegistrationPage() {
           capacity={trialDefinition.capacity}
           errorMessage={
             participantsTouched && !validation.participantCountIsValid
-              ? 'Choose between 1 and 4 participants.'
+              ? t('registration.participantsError')
               : undefined
           }
           onSelect={(count) => {
@@ -207,13 +210,13 @@ export function RegistrationPage() {
 
         <div>
           <label className="font-semibold" htmlFor="display-name">
-            Nickname or display name
+            {t('registration.displayName')}
           </label>
           <p
             className="mt-2 text-sm leading-6 text-muted-foreground"
             id="display-name-help"
           >
-            Use a nickname or generic name for this demo.
+            {t('registration.displayNameHelp')}
           </p>
           <input
             aria-describedby={
@@ -227,7 +230,7 @@ export function RegistrationPage() {
             maxLength={30}
             onBlur={() => setDisplayNameTouched(true)}
             onChange={(event) => setDisplayName(event.target.value)}
-            placeholder="City Explorer"
+            placeholder={t('registration.displayNamePlaceholder')}
             type="text"
             value={displayName}
           />
@@ -240,18 +243,17 @@ export function RegistrationPage() {
               className="mt-2 text-xs text-muted-foreground"
               id="display-name-count"
             >
-              {displayName.length} of 30 characters
+              {t('registration.characterCount', { count: displayName.length })}
             </p>
           )}
         </div>
 
         <div className="rounded-lg border bg-muted/30 p-4 text-sm leading-6 text-muted-foreground">
-          Confirming records local demo interest only. It does not create a
-          booking, reserve capacity, send data, or contact an organizer.
+          {t('registration.disclaimer')}
         </div>
 
         <nav
-          aria-label="Registration navigation"
+          aria-label={t('nav.registration.title')}
           className="flex flex-col-reverse gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <Button
@@ -261,14 +263,14 @@ export function RegistrationPage() {
             variant="outline"
           >
             <ArrowLeft aria-hidden="true" />
-            Back to Trial Day
+            {t('registration.back')}
           </Button>
           <Button
             disabled={!validation.formIsValid}
             size="lg"
             type="submit"
           >
-            Confirm Interest
+            {t('registration.confirm')}
             <ArrowRight aria-hidden="true" />
           </Button>
         </nav>
